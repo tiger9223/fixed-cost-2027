@@ -107,6 +107,14 @@
         },
         {
           "@type": "Question",
+          "name": "연간 절약 가능액에는 매달 줄어드는 돈과 연말정산 환급이 모두 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 헤드라인 연간 절약 가능액은 매달 바로 줄어드는 현금 절약(통신·구독·교통·생활비)과 연말정산 때 돌려받는 월세 세액공제 환급 예상액을 합한 값입니다. 화면에서 '매달 바로 줄어드는 현금 절약(월·연)'과 '연말정산 환급 예상(연·월 환산)'을 나눠 보여 주고, 항목별 절약액 기여도 막대와 실행 체크리스트로 무엇부터 할지 정리할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "2027년 절약을 시작할 때 먼저 확인할 것은 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -243,24 +251,36 @@
   }
   .flow-row strong { color: var(--ink); font-size: 15px; font-weight: 700; white-space: nowrap; }
   .hero-side { margin-top: 16px; }
-  .bar { display: flex; height: 10px; border-radius: 999px; background: var(--ink-track); overflow: hidden; }
-  .bar i { display: block; height: 100%; flex: 0 0 auto; }
   .b-phone { background: var(--h-phone); }
   .b-subs { background: var(--h-subs); }
   .b-transit { background: var(--h-transit); }
   .b-rent { background: var(--h-rent); }
   .b-living { background: var(--h-living); }
-  .shares { list-style: none; margin: 10px 0 0; padding: 0 2px; display: grid; gap: 6px; }
-  .shares li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-quiet); }
   .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
   .dot-phone { background: var(--h-phone); }
   .dot-subs { background: var(--h-subs); }
   .dot-transit { background: var(--h-transit); }
   .dot-rent { background: var(--h-rent); }
   .dot-living { background: var(--h-living); }
-  .shares .s-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
-  .shares .s-amt { font-weight: 600; color: var(--ink); white-space: nowrap; }
-  .shares .s-pct { flex: 0 0 34px; text-align: right; white-space: nowrap; }
+  /* 헤드라인: 현금 절약 vs 연말정산 세액공제 분리 타일 */
+  .hero-split { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hero-tile { min-width: 0; padding: 10px 11px; border-radius: 12px; background: var(--ink-fill); }
+  .hero-tile.cash { box-shadow: inset 0 0 0 1px rgb(134 227 166 / .38); }
+  .hero-tile.tax { box-shadow: inset 0 0 0 1px rgb(127 196 255 / .38); }
+  .hero-tile .tk { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--ink-quiet); }
+  .hero-tile .tv { display: block; margin-top: 3px; font-size: clamp(14px, 4.2vw, 16px); font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .hero-tile .ts { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.35; color: var(--ink-quiet); white-space: nowrap; }
+  /* 항목별 기여도 가로 막대 (절약액 큰 순) */
+  .hero-bars-cap { margin: 0 2px 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-quiet); }
+  .hero-bars { display: grid; gap: 9px; }
+  .cbar { min-width: 0; }
+  .cbar-top { display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.3; color: var(--ink-quiet); }
+  .cbar-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cbar-amt { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .cbar-pct { flex: 0 0 32px; text-align: right; font-size: 11.5px; white-space: nowrap; }
+  .cbar-track { height: 8px; margin-top: 4px; border-radius: 999px; background: var(--ink-track); overflow: hidden; }
+  .cbar-fill { display: block; height: 100%; border-radius: 999px; transition: width .2s ease-out; }
+  .cbar.is-zero { opacity: .45; }
   .hero-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.4; color: var(--ink-quiet); }
 
   /* sections */
@@ -317,6 +337,34 @@
   .stat .v { margin-top: 1px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
   .result .cap { margin-top: 8px; }
   .card > .cap { margin-top: 8px; }
+
+  /* 절약액 순 실행 체크리스트 */
+  .checklist { margin-top: 14px; }
+  .ci-check { background: #DDF1EC; color: #0F6A5F; }
+  .chk-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 13px; border-radius: 12px; background: var(--fill); }
+  .chk-sum-k { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .chk-sum-v { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .chk-count { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .chk-prog { flex: 0 0 100%; height: 8px; margin-top: 6px; border-radius: 999px; background: var(--card); overflow: hidden; }
+  .chk-prog i { display: block; height: 100%; width: 0; border-radius: 999px; background: #2E9E63; transition: width .2s ease-out; }
+  .chk-list { display: grid; gap: 8px; margin-top: 10px; }
+  .chk-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 12px;
+    background: var(--fill); cursor: pointer; -webkit-user-select: none; user-select: none;
+  }
+  .chk-row[hidden] { display: none; }
+  .chk-row .cb { margin-top: 1px; }
+  .chk-row:active .cb { transform: scale(.9); }
+  .chk-row[data-done="1"] .chk-act { color: var(--quiet); }
+  .chk-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+  .chk-line1 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+  .chk-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
+  .chk-done { display: none; padding: 1px 6px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 10.5px; font-weight: 700; line-height: 1.4; }
+  .chk-row[data-done="1"] .chk-done { display: inline-block; }
+  .chk-amt { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .chk-act { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .chk-empty { margin: 0; padding: 12px 13px; border-radius: 12px; background: var(--fill); font-size: 12.5px; color: var(--quiet); }
+  .chk-empty[hidden] { display: none; }
 
   /* housing: utilities fold + rent flow */
   .fold-btn {
@@ -533,6 +581,10 @@
     .seg.tight button { font-size: 12.5px; }
     .seg.tight .s2 { font-size: 11px; }
     .hero { padding: 18px 14px; }
+    .hero-tile { padding: 9px 9px; }
+    .hero-tile .tk { font-size: 11px; }
+    .hero-tile .ts { font-size: 11px; }
+    .chk-row { padding: 10px; gap: 8px; }
     .card-head h2 { font-size: 16px; }
     .reset { padding: 0 11px; }
     .reset .reset-txt { display: none; }
@@ -598,27 +650,48 @@
       <p class="hero-cap" id="heroCap">연간 절약 가능액</p>
       <p class="hero-num"><span id="annualSaving">2,577,480</span><span class="unit">원</span></p>
       <p class="hero-sub">월 <strong id="monthlySaving">214,790원</strong> 아끼는 셈이에요</p>
+      <div class="hero-split" role="group" aria-label="절약액 구성: 현금 절약과 세액공제 환급">
+        <div class="hero-tile cash">
+          <span class="tk">매달 바로 줄어드는 현금 절약</span>
+          <strong class="tv">월 <span id="cashSaveM">95,790원</span></strong>
+          <span class="ts">연 <span id="cashSaveY">1,149,480원</span></span>
+        </div>
+        <div class="hero-tile tax">
+          <span class="tk">연말정산 환급 예상 (세액공제)</span>
+          <strong class="tv">연 <span id="taxSaveY">1,428,000원</span></strong>
+          <span class="ts">월 환산 <span id="taxSaveM">119,000원</span></span>
+        </div>
+      </div>
       <div class="hero-flows">
         <div class="flow-row"><span>현재 월 지출 합계</span><strong id="curMonthly">1,606,190원</strong></div>
         <div class="flow-row"><span>진단 후 월 체감 지출</span><strong id="afterMonthly">1,391,400원</strong></div>
       </div>
     </div>
     <div class="hero-side">
-      <div class="bar" aria-hidden="true">
-        <i class="b-phone" id="barPhone" style="width:21.88%"></i>
-        <i class="b-subs" id="barSubs" style="width:8.75%"></i>
-        <i class="b-transit" id="barTransit" style="width:13.97%"></i>
-        <i class="b-rent" id="barRent" style="width:55.40%"></i>
-        <i class="b-living" id="barLiving" style="width:0.00%"></i>
+      <p class="hero-bars-cap">항목별 절약액 기여도 (연 · 큰 순)</p>
+      <div class="hero-bars" id="contribBars" role="list" aria-label="항목별 절약액 기여도 (연간, 큰 순)">
+        <div class="cbar" data-bar="rent" role="listitem">
+          <div class="cbar-top"><span class="dot dot-rent" aria-hidden="true"></span><span class="cbar-name">④ 월세 세액공제</span><span class="cbar-amt">1,428,000원</span><span class="cbar-pct">55%</span></div>
+          <div class="cbar-track"><i class="cbar-fill b-rent" style="width:55.40%"></i></div>
+        </div>
+        <div class="cbar" data-bar="phone" role="listitem">
+          <div class="cbar-top"><span class="dot dot-phone" aria-hidden="true"></span><span class="cbar-name">① 통신비</span><span class="cbar-amt">564,000원</span><span class="cbar-pct">22%</span></div>
+          <div class="cbar-track"><i class="cbar-fill b-phone" style="width:21.88%"></i></div>
+        </div>
+        <div class="cbar" data-bar="transit" role="listitem">
+          <div class="cbar-top"><span class="dot dot-transit" aria-hidden="true"></span><span class="cbar-name">③ 교통비</span><span class="cbar-amt">360,000원</span><span class="cbar-pct">14%</span></div>
+          <div class="cbar-track"><i class="cbar-fill b-transit" style="width:13.97%"></i></div>
+        </div>
+        <div class="cbar" data-bar="subs" role="listitem">
+          <div class="cbar-top"><span class="dot dot-subs" aria-hidden="true"></span><span class="cbar-name">② OTT·구독</span><span class="cbar-amt">225,480원</span><span class="cbar-pct">9%</span></div>
+          <div class="cbar-track"><i class="cbar-fill b-subs" style="width:8.75%"></i></div>
+        </div>
+        <div class="cbar is-zero" data-bar="living" role="listitem">
+          <div class="cbar-top"><span class="dot dot-living" aria-hidden="true"></span><span class="cbar-name">⑤ 변동 생활비</span><span class="cbar-amt">0원</span><span class="cbar-pct">0%</span></div>
+          <div class="cbar-track"><i class="cbar-fill b-living" style="width:0.00%"></i></div>
+        </div>
       </div>
-      <ul class="shares">
-        <li><span class="dot dot-phone"></span><span class="s-name">① 통신비</span><span class="s-amt" id="shPhone">564,000원</span><span class="s-pct" id="shPhonePct">22%</span></li>
-        <li><span class="dot dot-subs"></span><span class="s-name">② OTT·구독</span><span class="s-amt" id="shSubs">225,480원</span><span class="s-pct" id="shSubsPct">9%</span></li>
-        <li><span class="dot dot-transit"></span><span class="s-name">③ 교통비</span><span class="s-amt" id="shTransit">360,000원</span><span class="s-pct" id="shTransitPct">14%</span></li>
-        <li><span class="dot dot-rent"></span><span class="s-name">④ 월세 세액공제</span><span class="s-amt" id="shRent">1,428,000원</span><span class="s-pct" id="shRentPct">55%</span></li>
-        <li><span class="dot dot-living"></span><span class="s-name">⑤ 생활비</span><span class="s-amt" id="shLiving">0원</span><span class="s-pct" id="shLivingPct">0%</span></li>
-      </ul>
-      <p class="hero-note">현재 월 지출에는 월세·관리비·세부 공과금과 식비·생활비가 모두 들어가요. 월세 세액공제는 순수 월세만으로 계산한 연말정산 환급액의 월 환산 값이에요.</p>
+      <p class="hero-note">연간 절약 가능액 = 매달 바로 줄어드는 현금 절약 + 연말정산 환급 예상(세액공제 월 환산). 현재 월 지출에는 월세·관리비·세부 공과금과 식비·생활비가 모두 들어가요.</p>
     </div>
   </section>
 
@@ -1023,6 +1096,23 @@
 
   </div>
 
+  <!-- 절약액 순 실행 체크리스트 -->
+  <section class="card checklist" id="checklist" aria-labelledby="h-check">
+    <div class="card-head">
+      <span class="card-icon ci-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="m3.5 6.5 1.6 1.6 2.4-2.6M3.5 12l1.6 1.6 2.4-2.6M3.5 17.5l1.6 1.6 2.4-2.6"/></svg></span>
+      <h2 id="h-check">절약액 순 실행 체크리스트<span class="h-sub">절약액이 0원보다 큰 항목만, 큰 순서대로 지금 할 일을 정리했어요</span></h2>
+    </div>
+    <div class="chk-summary">
+      <span class="chk-sum-k">실행 확정 절약액</span>
+      <strong class="chk-sum-v" id="chkDone">(월 0원 · 연 0원)</strong>
+      <span class="chk-count" id="chkCount">0/0개 완료 · 0%</span>
+      <div class="chk-prog" id="chkProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="실행 확정 절약액 진행률"><i id="chkProgFill"></i></div>
+    </div>
+    <div class="chk-list" id="chkList"></div>
+    <p class="chk-empty" id="chkEmpty" hidden>지금은 절약액이 0원보다 큰 항목이 없어요. 위 입력값을 바꾸면 여기에 할 일이 나타나요.</p>
+    <p class="cap" id="chkNote">체크한 항목의 절약액은 현재 입력값 기준으로 바로 다시 합산돼요. 체크 상태는 이 브라우저에만 저장됩니다.</p>
+  </section>
+
   <!-- AdSense Slot (CLS 방지) -->
   <!-- 광고 승인 후 계산기 아래·가이드 위 자리에 애드센스 광고 코드를 넣으세요. (예: <ins class="adsbygoogle" ...></ins>)
        광고 로드 전후 높이가 변하지 않도록 감싸는 div에 min-height를 미리 잡아 두세요.
@@ -1070,6 +1160,10 @@
         <details class="faq">
           <summary>현재 월 지출과 진단 후 월 체감 지출은 어떻게 계산되나요?</summary>
           <div class="faq-a">현재 월 지출은 입력한 통신비, 유지·해지 여부와 관계없이 사용 중인 구독료 합계, 교통비, 주거비(월세+관리비 또는 세부 공과금), 변동 생활비를 모두 더한 값입니다. 진단 후 월 체감 지출은 여기서 통신비·구독·교통·생활비의 월 절약액과 월세 세액공제의 월 환산액을 뺀 값입니다.</div>
+        </details>
+        <details class="faq">
+          <summary>연간 절약 가능액에는 매달 줄어드는 돈과 연말정산 환급이 모두 들어가나요?</summary>
+          <div class="faq-a">네. 헤드라인 연간 절약 가능액은 매달 바로 줄어드는 현금 절약(통신·구독·교통·생활비)과 연말정산 때 돌려받는 월세 세액공제 환급 예상액을 합한 값입니다. 화면에서 &#x27;매달 바로 줄어드는 현금 절약(월·연)&#x27;과 &#x27;연말정산 환급 예상(연·월 환산)&#x27;을 나눠 보여 주고, 항목별 절약액 기여도 막대와 실행 체크리스트로 무엇부터 할지 정리할 수 있습니다.</div>
         </details>
         <details class="faq">
           <summary>2027년 절약을 시작할 때 먼저 확인할 것은 무엇인가요?</summary>
@@ -1150,6 +1244,11 @@
     'fc27.living.foodCut': '0',
     'fc27.living.eatoutCut': '0',
     'fc27.living.shopCut': '0',
+    'fc27.check.rent': 'no',
+    'fc27.check.phone': 'no',
+    'fc27.check.subs': 'no',
+    'fc27.check.transit': 'no',
+    'fc27.check.living': 'no',
     'fc27.theme': ''
   };
   var ENUMS = {
@@ -1173,6 +1272,11 @@
     'fc27.living.foodCut': ['0', '10', '20', '30'],
     'fc27.living.eatoutCut': ['0', '10', '20', '30'],
     'fc27.living.shopCut': ['0', '10', '20', '30'],
+    'fc27.check.rent': ['no', 'yes'],
+    'fc27.check.phone': ['no', 'yes'],
+    'fc27.check.subs': ['no', 'yes'],
+    'fc27.check.transit': ['no', 'yes'],
+    'fc27.check.living': ['no', 'yes'],
     'fc27.theme': ['', 'light', 'dark']
   };
   var MONEY_INPUTS = [
@@ -1204,24 +1308,33 @@
   ];
   var AREA_NAMES = ['① 통신비', '② OTT·멤버십 구독', '③ 교통비', '④ 월세 세액공제', '⑤ 변동 생활비'];
   var LIVING = [
-    { key: 'fc27.living.food', cutKey: 'fc27.living.foodCut', saveEl: 'livingFoodSave' },
-    { key: 'fc27.living.eatout', cutKey: 'fc27.living.eatoutCut', saveEl: 'livingEatoutSave' },
-    { key: 'fc27.living.shop', cutKey: 'fc27.living.shopCut', saveEl: 'livingShopSave' }
+    { key: 'fc27.living.food', cutKey: 'fc27.living.foodCut', saveEl: 'livingFoodSave', name: '식비·장보기' },
+    { key: 'fc27.living.eatout', cutKey: 'fc27.living.eatoutCut', saveEl: 'livingEatoutSave', name: '배달·외식·카페' },
+    { key: 'fc27.living.shop', cutKey: 'fc27.living.shopCut', saveEl: 'livingShopSave', name: '쇼핑·기타 생활비' }
   ];
   var SUBS = [
-    { key: 'fc27.sub.netflix', amount: 13500 },
-    { key: 'fc27.sub.youtube', amount: 14900 },
-    { key: 'fc27.sub.coupang', amount: 7890 },
-    { key: 'fc27.sub.music', amount: 10900 },
-    { key: 'fc27.sub.etc', amountKey: 'fc27.sub.etcAmount' }
+    { key: 'fc27.sub.netflix', amount: 13500, name: '넷플릭스' },
+    { key: 'fc27.sub.youtube', amount: 14900, name: '유튜브 프리미엄' },
+    { key: 'fc27.sub.coupang', amount: 7890, name: '쿠팡와우' },
+    { key: 'fc27.sub.music', amount: 10900, name: '음악 스트리밍' },
+    { key: 'fc27.sub.etc', amountKey: 'fc27.sub.etcAmount', name: '기타 구독' }
   ];
   var EXTRA_SUBS = [
-    { key: 'fc27.sub.tving', amount: 9500 },
-    { key: 'fc27.sub.disney', amount: 9900 },
-    { key: 'fc27.sub.wave', amount: 7900 },
-    { key: 'fc27.sub.watcha', amount: 7900 },
-    { key: 'fc27.sub.naverplus', amount: 4900 }
+    { key: 'fc27.sub.tving', amount: 9500, name: '티빙' },
+    { key: 'fc27.sub.disney', amount: 9900, name: '디즈니+' },
+    { key: 'fc27.sub.wave', amount: 7900, name: '웨이브' },
+    { key: 'fc27.sub.watcha', amount: 7900, name: '왓챠' },
+    { key: 'fc27.sub.naverplus', amount: 4900, name: '네이버플러스 멤버십' }
   ];
+  /* 실행 체크리스트 항목: 절약액이 0원보다 큰 항목만 큰 순서대로 표시 */
+  var CHK_ITEMS = [
+    { id: 'rent', key: 'fc27.check.rent', name: '④ 월세 세액공제', dot: 'dot-rent' },
+    { id: 'phone', key: 'fc27.check.phone', name: '① 통신비', dot: 'dot-phone' },
+    { id: 'subs', key: 'fc27.check.subs', name: '② OTT·구독', dot: 'dot-subs' },
+    { id: 'transit', key: 'fc27.check.transit', name: '③ 교통비', dot: 'dot-transit' },
+    { id: 'living', key: 'fc27.check.living', name: '⑤ 변동 생활비', dot: 'dot-living' }
+  ];
+  var chkRows = {};
   var TRANSIT_THRESHOLD = {
     local: { youth: 50000, general: 55000 },
     metro: { youth: 55000, general: 62000 }
@@ -1254,6 +1367,52 @@
   function man(n) {
     var w = n / 10000;
     return String(Math.round(w * 10) / 10).replace(/\.0$/, '') + '만원';
+  }
+
+  /* 실행 체크리스트 행을 한 번만 만들어 두고, render()에서 금액·순서·체크 상태만 갱신 */
+  function buildCheckRows() {
+    var wrap = $('chkList');
+    if (!wrap) return;
+    CHK_ITEMS.forEach(function (it) {
+      var row = document.createElement('label');
+      row.className = 'chk-row';
+      row.setAttribute('data-chk-row', it.id);
+      row.setAttribute('data-done', '0');
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.className = 'sr-check chk-box';
+      input.setAttribute('data-chk', it.key);
+      input.setAttribute('aria-label', it.name + ' 실행 완료');
+      var cb = document.createElement('span');
+      cb.className = 'cb';
+      cb.setAttribute('aria-hidden', 'true');
+      cb.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+      var main = document.createElement('span');
+      main.className = 'chk-main';
+      var l1 = document.createElement('span');
+      l1.className = 'chk-line1';
+      var cat = document.createElement('span');
+      cat.className = 'chk-cat';
+      cat.innerHTML = '<span class="dot ' + it.dot + '" aria-hidden="true"></span>' + it.name + '<span class="chk-done">확정</span>';
+      var amt = document.createElement('span');
+      amt.className = 'chk-amt';
+      l1.appendChild(cat);
+      l1.appendChild(amt);
+      var act = document.createElement('span');
+      act.className = 'chk-act';
+      main.appendChild(l1);
+      main.appendChild(act);
+      row.appendChild(input);
+      row.appendChild(cb);
+      row.appendChild(main);
+      wrap.appendChild(row);
+      chkRows[it.id] = { row: row, input: input, amt: amt, act: act };
+      input.addEventListener('change', function () {
+        state[it.key] = input.checked ? 'yes' : 'no';
+        safeSet(it.key, state[it.key]);
+        render();
+      });
+    });
   }
 
   function loadState() {
@@ -1495,23 +1654,99 @@
     $('curMonthly').textContent = won(curMonthly);
     $('afterMonthly').textContent = won(afterMonthly);
 
-    var parts = [
-      { amt: phoneYear, bar: 'barPhone', amtEl: 'shPhone', pctEl: 'shPhonePct' },
-      { amt: subsYear, bar: 'barSubs', amtEl: 'shSubs', pctEl: 'shSubsPct' },
-      { amt: transitYear, bar: 'barTransit', amtEl: 'shTransit', pctEl: 'shTransitPct' },
-      { amt: rentRefund, bar: 'barRent', amtEl: 'shRent', pctEl: 'shRentPct' },
-      { amt: livingYear, bar: 'barLiving', amtEl: 'shLiving', pctEl: 'shLivingPct' }
+    /* 헤드라인 분리: 매달 바로 줄어드는 현금 절약 vs 연말정산 세액공제 환급 예상 */
+    var cashMonthly = phoneSave + subsSave + refund + livingSave;
+    var cashAnnual = phoneYear + subsYear + transitYear + livingYear;
+    var taxAnnual = rentRefund;
+    var taxMonthly = rentMonthly;
+    $('cashSaveM').textContent = won(cashMonthly);
+    $('cashSaveY').textContent = won(cashAnnual);
+    $('taxSaveY').textContent = won(taxAnnual);
+    $('taxSaveM').textContent = won(taxMonthly);
+
+    /* 항목별 기여도 가로 막대: 절약액 큰 순 정렬, 0원 항목은 흐리게 하단으로 */
+    var contrib = [
+      { id: 'phone', amt: phoneYear },
+      { id: 'subs', amt: subsYear },
+      { id: 'transit', amt: transitYear },
+      { id: 'rent', amt: rentRefund },
+      { id: 'living', amt: livingYear }
     ];
-    parts.forEach(function (p) {
-      var share = annual > 0 ? p.amt / annual : 0;
-      $(p.amtEl).textContent = won(p.amt);
-      $(p.pctEl).textContent = Math.round(share * 100) + '%';
-      $(p.bar).style.width = (share * 100).toFixed(2) + '%';
+    contrib.forEach(function (c, i) { c.idx = i; });
+    contrib.sort(function (a, b) { return b.amt - a.amt || a.idx - b.idx; });
+    var barsEl = $('contribBars');
+    contrib.forEach(function (c) {
+      if (!barsEl) return;
+      var row = barsEl.querySelector('.cbar[data-bar="' + c.id + '"]');
+      if (!row) return;
+      var share = annual > 0 ? c.amt / annual : 0;
+      row.querySelector('.cbar-amt').textContent = won(c.amt);
+      row.querySelector('.cbar-pct').textContent = Math.round(share * 100) + '%';
+      row.querySelector('.cbar-fill').style.width = (share * 100).toFixed(2) + '%';
+      row.classList.toggle('is-zero', c.amt <= 0);
+      barsEl.appendChild(row);
     });
+
+    /* 절약액 순 실행 체크리스트: 0원 초과 항목만 큰 순서대로, 현재 입력값으로 동적 합산 */
+    var cutSubNames = [];
+    SUBS.forEach(function (it) {
+      var amt = it.amountKey ? state[it.amountKey] : it.amount;
+      if (amt > 0 && state[it.key] === 'cut') {
+        cutSubNames.push(it.amountKey ? (state['fc27.sub.etcName'] || '기타 구독') : it.name);
+      }
+    });
+    EXTRA_SUBS.forEach(function (it) { if (state[it.key] === 'cut') cutSubNames.push(it.name); });
+    var livingCutNames = [];
+    LIVING.forEach(function (it) {
+      if ((parseInt(state[it.cutKey], 10) || 0) > 0 && state[it.key] > 0) livingCutNames.push(it.name);
+    });
+    var chkData = {
+      rent: { m: rentMonthly, y: rentRefund, action: '전입신고·계약서 주소 일치 확인하고, 월세 이체내역 등 지급 증빙을 챙겨 연말정산에 제출하기' },
+      phone: { m: phoneSave, y: phoneYear, action: '약정 만료일·위약금 확인 후 알뜰폰 ' + won(target) + ' 요금제로 전환 검색하기 (현재 ' + won(phone) + ')' },
+      subs: { m: subsSave, y: subsYear, action: '결제일 전에 해지 여부를 정하고 해지 신청하기 — 해지 후보: ' + (cutSubNames.join(', ') || '해지 후보 구독') },
+      transit: { m: refund, y: transitYear, action: countOk ? '모두의카드(K-패스) 카드 등록하고 월 15회 이상 이용 조건 확인하기' : '모두의카드(K-패스) 카드 등록하고 이번 달 15회 이상 이용 채우기 (지금은 15회 미만으로 계산 중)' },
+      living: { m: livingSave, y: livingYear, action: '변동 생활비 상한을 월 ' + won(livingAfter) + '으로 정하고 ' + (livingCutNames.join('·') || '생활비') + ' 지출 점검하기' }
+    };
+    var chkList = [];
+    CHK_ITEMS.forEach(function (it, i) {
+      if (chkData[it.id].y > 0) chkList.push({ it: it, d: chkData[it.id], i: i });
+    });
+    chkList.sort(function (a, b) { return b.d.y - a.d.y || a.i - b.i; });
+    var chkWrap = $('chkList');
+    var doneM = 0, doneY = 0, doneCount = 0;
+    chkList.forEach(function (entry) {
+      var r = chkRows[entry.it.id];
+      if (!r) return;
+      r.amt.textContent = '월 ' + won(entry.d.m) + ' · 연 ' + won(entry.d.y);
+      r.act.textContent = entry.d.action;
+      var on = state[entry.it.key] === 'yes';
+      r.input.checked = on;
+      r.row.hidden = false;
+      r.row.setAttribute('data-done', on ? '1' : '0');
+      if (chkWrap) chkWrap.appendChild(r.row);
+      if (on) { doneM += entry.d.m; doneY += entry.d.y; doneCount++; }
+    });
+    CHK_ITEMS.forEach(function (it) {
+      var r = chkRows[it.id];
+      if (!r || chkData[it.id].y > 0) return;
+      r.row.hidden = true;
+      r.input.checked = false;
+      r.row.setAttribute('data-done', '0');
+    });
+    if ($('chkEmpty')) $('chkEmpty').hidden = chkList.length > 0;
+    var chkTotalY = 0;
+    chkList.forEach(function (e) { chkTotalY += e.d.y; });
+    var chkPct = chkTotalY > 0 ? Math.round(doneY / chkTotalY * 100) : 0;
+    $('chkDone').textContent = '(월 ' + won(doneM) + ' · 연 ' + won(doneY) + ')';
+    $('chkCount').textContent = doneCount + '/' + chkList.length + '개 완료 · ' + chkPct + '%';
+    $('chkProgFill').style.width = chkPct + '%';
+    $('chkProg').setAttribute('aria-valuenow', String(chkPct));
 
     /* 최우선 절약 추천 배지: 5개 영역 중 연 절약액이 가장 큰 카드에 자동 표시 */
     lastSummary = {
       annual: annual, monthly: monthly, cur: curMonthly, after: afterMonthly,
+      cashM: cashMonthly, cashY: cashAnnual, taxM: taxMonthly, taxY: taxAnnual,
+      chkM: doneM, chkY: doneY, chkCount: doneCount, chkTotal: chkList.length,
       areas: [
         { name: AREA_NAMES[0], y: phoneYear, m: phoneSave },
         { name: AREA_NAMES[1], y: subsYear, m: subsSave },
@@ -1573,7 +1808,7 @@
       $(p[0]).value = fmt(state[p[1]]);
     });
     $('in-etc-name').value = state['fc27.sub.etcName'];
-    document.querySelectorAll('input.sr-check').forEach(function (cb) {
+    document.querySelectorAll('input.sr-check[data-key]').forEach(function (cb) {
       cb.checked = state[cb.dataset.key] === 'cut';
       syncSubRow(cb);
     });
@@ -1637,8 +1872,9 @@
     var s = lastSummary;
     var lines = [];
     lines.push('[2027 고정비·생활비 누수 진단 결과]');
-    lines.push('연간 절약 가능액: ' + won(s.annual));
-    lines.push('월 절약 가능액: ' + won(s.monthly));
+    lines.push('연간 절약 가능액: ' + won(s.annual) + ' (월 ' + won(s.monthly) + ')');
+    lines.push('- 매달 바로 줄어드는 현금 절약: 월 ' + won(s.cashM) + ' · 연 ' + won(s.cashY));
+    lines.push('- 연말정산 환급 예상(월세 세액공제): 연 ' + won(s.taxY) + ' · 월 환산 ' + won(s.taxM));
     lines.push('현재 월 지출: ' + won(s.cur) + ' → 진단 후 월 체감 지출: ' + won(s.after));
     lines.push('');
     lines.push('항목별 연 절약');
@@ -1648,6 +1884,8 @@
     if (s.topIdx >= 0) {
       lines.push('★ 최우선 절약 추천: ' + s.areas[s.topIdx].name + ' (' + won(s.areas[s.topIdx].y) + ')');
     }
+    lines.push('');
+    lines.push('실행 확정 절약액: 월 ' + won(s.chkM) + ' · 연 ' + won(s.chkY) + ' (' + s.chkCount + '/' + s.chkTotal + '개 완료)');
     lines.push('');
     lines.push('※ 참고용 추정치 · 2027 고정비·생활비 누수 진단기');
     return lines.join('\n');
@@ -1793,7 +2031,7 @@
       safeSet('fc27.sub.etcName', v);
     });
 
-    document.querySelectorAll('input.sr-check').forEach(function (cb) {
+    document.querySelectorAll('input.sr-check[data-key]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         if (cb.disabled) return;
         var key = cb.dataset.key;
@@ -1875,6 +2113,7 @@
   if (applyQuery()) persistAll();
   applyTheme();
   hydrateAll();
+  buildCheckRows();
   render();
   bindAll();
   updateMiniBar();
