@@ -62,7 +62,7 @@
           "name": "이 계산기는 무료인가요? 입력한 금액은 어디로 가나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 회원가입이나 결제 없이 무료로 사용할 수 있습니다. 입력한 금액은 서버로 전송되지 않고 현재 브라우저의 저장 공간(localStorage)에만 남으며, '초기화'를 누르면 기본값으로 되돌아갑니다. '공유 링크 복사'로 만든 주소(URL)에는 입력값이 함께 담기므로 공개된 곳에 올릴 때는 주의하세요."
+            "text": "네, 회원가입이나 결제 없이 무료로 사용할 수 있습니다. 입력한 금액은 서버로 전송되지 않고 현재 브라우저의 저장 공간(localStorage)에만 남으며, '초기화'를 누르면 기본값으로 되돌아갑니다. '결과 공유하기'로 만든 주소(URL)에는 입력값이 함께 담기므로 공개된 곳에 올릴 때는 주의하세요."
           }
         },
         {
@@ -311,6 +311,7 @@
   .starter-badge.is-custom { background: #2E9E63; color: #FFFFFF; }
   .starter-badge.is-custom .bdot { background: #FFFFFF; }
   .starter-hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .starter-privacy { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--quiet); }
   .starter-actions { display: flex; flex-wrap: wrap; gap: 6px; }
   .starter-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -671,18 +672,38 @@
   .foot-link:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .foot-link .glyph { width: 16px; height: 16px; }
 
-  /* 결과 복사 · 공유 버튼 */
-  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  /* R3b: 결과 공유 버튼 1개 + 공유 링크 보호 배너 */
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
   .act {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--card); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 700;
+    min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 800;
     cursor: pointer; -webkit-appearance: none; appearance: none;
     transition: transform .12s ease-out;
   }
+  .act-primary { background: var(--key); color: var(--on-key); border-color: transparent; }
   .act:active { transform: scale(.97); }
   .act:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .act .glyph { width: 17px; height: 17px; flex: 0 0 auto; }
+  .share-note { margin: 0 4px; font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+  .share-banner {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    padding: 11px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+    border-left: 4px solid var(--h-transit);
+  }
+  .share-banner[hidden] { display: none; }
+  .share-banner-info { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; }
+  .share-banner-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+  .share-banner-hint { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+  .share-banner-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: var(--key); color: var(--on-key); font: inherit; font-size: 13px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none;
+    transition: transform .12s ease-out;
+  }
+  .share-banner-btn:active { transform: scale(.97); }
+  .share-banner-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
 
   /* 토스트 */
   .toast {
@@ -765,7 +786,7 @@
     .guide { padding: 24px 26px; }
     .basis-grid { grid-template-columns: 1fr 1fr; }
     .guide h2 { font-size: 19px; }
-    .actions { grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: start; }
+    .actions { justify-content: flex-start; }
     .mini-bar { display: none; }
     .toast { bottom: 28px; }
   }
@@ -785,6 +806,7 @@
   <symbol id="glyph-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v7.1a2.2 2.2 0 0 0 2.2 2.2h2.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 <main class="wrap">
   <header class="top">
@@ -857,15 +879,12 @@
   </section>
 
   <div class="actions" role="group" aria-label="진단 결과 공유">
-    <button id="copyResult" class="act" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
-      <span>내 진단 결과 복사</span>
-    </button>
-    <button id="copyLink" class="act" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>
-      <span>공유 링크 복사</span>
+    <button id="shareResult" class="act act-primary" type="button" aria-label="결과 공유하기">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+      <span>결과 공유하기</span>
     </button>
   </div>
+  <p class="share-note" id="shareNote">링크에는 입력한 금액이 포함돼요</p>
 
   <!-- AdSense Slot (CLS 방지) -->
   <!-- 광고 승인 후 위 자리에 애드센스 광고 코드를 넣으세요. (예: <ins class="adsbygoogle" ...></ins>)
@@ -881,12 +900,22 @@
       <div class="starter-info">
         <span class="starter-badge" id="starterBadge" role="status" aria-live="polite"><span class="bdot" aria-hidden="true"></span><span id="starterBadgeTxt">예시 숫자예요</span></span>
         <p class="starter-hint" id="starterHint">지금 보이는 금액은 예시 숫자예요. 내 숫자로 바꾸거나 ‘내 금액으로 비우기’로 지운 뒤 다시 넣어 보세요.</p>
+        <p class="starter-privacy" id="starterPrivacy">입력값은 이 기기에만 저장돼요</p>
       </div>
       <div class="starter-actions">
         <button id="clearMoneyBtn" class="starter-btn primary" type="button">내 금액으로 비우기</button>
         <button id="exampleBtn" class="starter-btn" type="button" hidden>예시 다시 채우기</button>
       </div>
     </section>
+
+    <!-- R3b: 공유 링크로 열었을 때 내 저장값 보호 배너 -->
+    <div class="share-banner" id="shareBanner" role="region" aria-label="공유받은 숫자 안내" hidden>
+      <div class="share-banner-info">
+        <strong class="share-banner-title" id="shareBannerTitle">공유받은 숫자로 보는 중</strong>
+        <p class="share-banner-hint">링크의 숫자는 이 기기에 저장되지 않아요. 내 입력값은 그대로 남아 있어요.</p>
+      </div>
+      <button class="share-banner-btn" id="shareBackBtn" type="button">내 입력으로 돌아가기</button>
+    </div>
 
     <!-- ① 통신비 -->
     <section class="card" data-sec="phone" aria-labelledby="h-phone">
@@ -1416,7 +1445,7 @@
     <div class="faq-list">
         <details class="faq">
           <summary>이 계산기는 무료인가요? 입력한 금액은 어디로 가나요?</summary>
-          <div class="faq-a">네, 회원가입이나 결제 없이 무료로 사용할 수 있습니다. 입력한 금액은 서버로 전송되지 않고 현재 브라우저의 저장 공간(localStorage)에만 남으며, &#x27;초기화&#x27;를 누르면 기본값으로 되돌아갑니다. &#x27;공유 링크 복사&#x27;로 만든 주소(URL)에는 입력값이 함께 담기므로 공개된 곳에 올릴 때는 주의하세요.</div>
+          <div class="faq-a">네, 회원가입이나 결제 없이 무료로 사용할 수 있습니다. 입력한 금액은 서버로 전송되지 않고 현재 브라우저의 저장 공간(localStorage)에만 남으며, &#x27;초기화&#x27;를 누르면 기본값으로 되돌아갑니다. &#x27;결과 공유하기&#x27;로 만든 주소(URL)에는 입력값이 함께 담기므로 공개된 곳에 올릴 때는 주의하세요.</div>
         </details>
         <details class="faq">
           <summary>알뜰폰으로 바꾸면 결합할인이 깨지는데 그래도 유리한가요?</summary>
@@ -1673,12 +1702,21 @@
   var lastSummary = null;
   var moneyHints = {};
   var undoSnap = null;
+  /* R3b: 공유 링크로 열었을 때 내 localStorage를 덮어쓰지 않도록 메모리 상태로만 렌더링한다. */
+  var sharedView = false;
   var quickBar = null, quickPair = null, quickByEl = {};
 
   function $(id) { return document.getElementById(id); }
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
-  function safeRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function safeSet(k, v) {
+    /* 공유받은 숫자 보기 중에는 내 저장값(localStorage)을 전혀 건드리지 않는다. */
+    if (sharedView) return;
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+  function safeRemove(k) {
+    if (sharedView) return;
+    try { window.localStorage.removeItem(k); } catch (e) {}
+  }
 
   function toDigits(v) {
     return String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, MAX_DIGITS);
@@ -1758,16 +1796,25 @@
     var custom = state['fc27.mode'] === 'custom';
     var badge = $('starterBadge');
     var badgeTxt = $('starterBadgeTxt');
-    if (badge) badge.classList.toggle('is-custom', custom);
-    if (badgeTxt) badgeTxt.textContent = custom ? ('내 숫자로 입력 중 · ' + n + '/5 항목') : '예시 숫자예요';
+    var mineCustom = custom && !sharedView;
+    if (badge) badge.classList.toggle('is-custom', mineCustom);
+    if (badgeTxt) {
+      badgeTxt.textContent = sharedView
+        ? '공유받은 숫자로 보는 중'
+        : (custom ? ('내 숫자로 입력 중 · ' + n + '/5 항목') : '예시 숫자예요');
+    }
     var hint = $('starterHint');
     if (hint) {
-      hint.textContent = custom
-        ? '손댄 섹션은 ✓로 표시돼요. 남은 칸도 내 숫자로 채우면 결과가 더 정확해져요. 필요 없는 항목은 ‘해당 없어요’로 접어 두세요.'
-        : '지금 보이는 금액은 예시 숫자예요. 내 숫자로 바꾸거나 ‘내 금액으로 비우기’로 지운 뒤 다시 넣어 보세요.';
+      hint.textContent = sharedView
+        ? '링크로 받은 숫자로 계산 중이에요. 이 숫자는 내 기기에 저장되지 않고, 내 입력값은 그대로 남아 있어요.'
+        : (custom
+          ? '손댄 섹션은 ✓로 표시돼요. 남은 칸도 내 숫자로 채우면 결과가 더 정확해져요. 필요 없는 항목은 ‘해당 없어요’로 접어 두세요.'
+          : '지금 보이는 금액은 예시 숫자예요. 내 숫자로 바꾸거나 ‘내 금액으로 비우기’로 지운 뒤 다시 넣어 보세요.');
     }
     var eb = $('exampleBtn');
-    if (eb) eb.hidden = !custom;
+    if (eb) eb.hidden = !custom || sharedView;
+    var cmb = $('clearMoneyBtn');
+    if (cmb) cmb.hidden = sharedView;
   }
 
   /* 실행 체크리스트 행을 한 번만 만들어 두고, render()에서 금액·순서·체크 상태만 갱신 */
@@ -2599,7 +2646,7 @@
     showToast('직전 숫자로 되돌렸어요');
   }
 
-  function resetAll(keepTheme) {
+  function resetAll(keepTheme, keepUndo) {
     var savedTheme = state['fc27.theme'];
     Object.keys(DEFAULTS).forEach(function (k) {
       if (keepTheme && k === 'fc27.theme') return;
@@ -2610,7 +2657,8 @@
     if (window.history && history.replaceState && window.location.search) {
       try { history.replaceState(null, '', window.location.href.split('#')[0].split('?')[0] + window.location.hash); } catch (e) {}
     }
-    undoSnap = null;
+    /* R3b: '예시 다시 채우기'의 5초 되돌리기를 위해 호출자가 스냅샷을 유지할 수 있게 한다. */
+    if (!keepUndo) undoSnap = null;
     hideToast();
     if (quickPair && quickBar) { quickBar.hidden = true; quickPair = null; }
     applyTheme();
@@ -2642,6 +2690,17 @@
 
   /* ---------- URL 공유 · 결과 복사 · 테마 · 미니바 ---------- */
 
+  /* R3b: URL에 PARAM_MAP 공유 파라미터가 하나라도 있으면 공유 링크 열람 상태로 본다. */
+  function hasShareQuery() {
+    var q;
+    try { q = new URLSearchParams(window.location.search || ''); } catch (e) { return false; }
+    for (var i = 0; i < PARAM_MAP.length; i++) {
+      var k = PARAM_MAP[i][0];
+      if (q.has(k) && q.get(k) !== '') return true;
+    }
+    return false;
+  }
+
   function applyQuery() {
     var q;
     try { q = new URLSearchParams(window.location.search || ''); } catch (e) { return false; }
@@ -2663,11 +2722,29 @@
     return any;
   }
 
-  function persistAll() {
-    PARAM_MAP.forEach(function (p) {
-      var key = p[1];
-      safeSet(key, String(state[key]));
-    });
+  /* 공유 링크로 들어왔을 때: 공유값은 메모리에서만 보여 주고, 내 저장값은 건드리지 않는다. */
+  function updateShareBanner() {
+    var b = $('shareBanner');
+    if (b) b.hidden = !sharedView;
+  }
+
+  function returnToMine() {
+    if (window.history && history.replaceState) {
+      try {
+        var clean = window.location.href.split('#')[0].split('?')[0] + window.location.hash;
+        history.replaceState(null, '', clean);
+      } catch (e) {}
+    }
+    sharedView = false;
+    hideToast();
+    loadState();
+    inferLegacyMode();
+    applyTheme();
+    hydrateAll();
+    render();
+    updateStarter();
+    updateShareBanner();
+    if (quickPair && quickBar) { quickBar.hidden = true; quickPair = null; }
   }
 
   function buildShareUrl() {
@@ -2684,28 +2761,53 @@
     return qs ? base + '?' + qs : base;
   }
 
-  function buildResultText() {
+  /* R3b: 결과 공유 텍스트 — 원본 입력 금액(월세·총급여·위약금·남은 개월)은 넣지 않고 절약 결과만 담는다. */
+  function buildShareText() {
     if (!lastSummary) return '';
     var s = lastSummary;
     var lines = [];
-    lines.push('[2027 고정비·생활비 누수 진단 결과]');
-    lines.push('연간 절약 가능액: ' + won(s.annual) + ' (월 ' + won(s.monthly) + ')');
-    lines.push('- 매달 바로 줄어드는 현금 절약: 월 ' + won(s.cashM) + ' · 연 ' + won(s.cashY));
-    lines.push('- 연말정산 환급 예상(월세 세액공제): 연 ' + won(s.taxY) + ' · 월 환산 ' + won(s.taxM));
-    lines.push('현재 월 지출: ' + won(s.cur) + ' → 진단 후 월 체감 지출: ' + won(s.after));
-    lines.push('');
-    lines.push('항목별 연 절약');
-    s.areas.forEach(function (a) {
-      lines.push('- ' + a.name + ': ' + won(a.y) + ' (월 ' + won(a.m) + ')');
-    });
-    if (s.topIdx >= 0) {
-      lines.push('★ 최우선 절약 추천: ' + s.areas[s.topIdx].name + ' (' + won(s.areas[s.topIdx].y) + ')');
+    if (state['fc27.mode'] !== 'custom') lines.push('(예시 숫자로 계산한 결과예요)');
+    lines.push('2027 고정비 진단 결과');
+    lines.push('매달 바로 줄어드는 돈 월 ' + won(s.cashM));
+    lines.push('연말정산 환급 예상 연 ' + won(s.taxY) + ' (월세 세액공제)');
+    lines.push('연 합계 ' + won(s.annual));
+    if (s.annual > 0 && s.topIdx >= 0) {
+      lines.push('가장 큰 절약 항목: ' + s.areas[s.topIdx].name);
+    } else {
+      lines.push('줄일 곳이 거의 없어요 — 이미 고정비를 잘 관리하고 계세요');
     }
-    lines.push('');
-    lines.push('실행 확정 절약액: 월 ' + won(s.chkM) + ' · 연 ' + won(s.chkY) + ' (' + s.chkCount + '/' + s.chkTotal + '개 완료)');
-    lines.push('');
-    lines.push('※ 참고용 추정치 · 2027 고정비·생활비 누수 진단기');
+    lines.push(buildShareUrl());
     return lines.join('\n');
+  }
+
+  function copyShareText(text) {
+    copyText(text).then(function (ok) {
+      showToast(ok ? '결과를 복사했어요' : '복사에 실패했어요. 직접 선택해 복사해 주세요');
+    });
+  }
+
+  /* navigator.share 우선 → 미지원/실패 시 클립보드 복사 → textarea fallback(copyText 내부). */
+  function shareResult() {
+    var text = buildShareText();
+    if (!text) return;
+    if (typeof navigator.share === 'function') {
+      var p;
+      try {
+        p = navigator.share({ title: '2027 고정비 진단 결과', text: text });
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        copyShareText(text);
+        return;
+      }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {}, function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyShareText(text);
+        });
+      }
+      return;
+    }
+    copyShareText(text);
   }
 
   var toastTimer = null;
@@ -3015,9 +3117,12 @@
     /* R2: 시작 바 버튼 · 토스트 되돌리기 */
     $('clearMoneyBtn').addEventListener('click', function () { clearMoneyInputs(); });
     $('exampleBtn').addEventListener('click', function () {
-      resetAll(true);
-      showToast('기본 예시 숫자로 되돌렸어요');
+      /* R3b: '예시 다시 채우기'도 5초 스냅샷 되돌리기 토스트를 붙인다. */
+      undoSnap = JSON.parse(JSON.stringify(state));
+      resetAll(true, true);
+      showActionToast('예시 숫자로 채웠어요', '되돌리기', undoClear, 5000);
     });
+    $('shareBackBtn').addEventListener('click', returnToMine);
     $('toastAct').addEventListener('click', function () {
       var fn = toastActionFn;
       hideToast();
@@ -3027,7 +3132,9 @@
     $('themeBtn').addEventListener('click', function () {
       var next = effectiveDark() ? 'light' : 'dark';
       state['fc27.theme'] = next;
-      safeSet('fc27.theme', next);
+      /* 공유 보기 중에도 사용자가 직접 누른 테마 선택만은 저장한다. */
+      if (sharedView) { try { window.localStorage.setItem('fc27.theme', next); } catch (e) {} }
+      else safeSet('fc27.theme', next);
       applyTheme();
       showToast(next === 'dark' ? '다크 모드로 전환했어요' : '라이트 모드로 전환했어요');
     });
@@ -3037,17 +3144,7 @@
       else if (mq.addListener) mq.addListener(applyTheme);
     }
 
-    $('copyResult').addEventListener('click', function () {
-      copyText(buildResultText()).then(function (ok) {
-        showToast(ok ? '내 진단 결과를 복사했어요' : '복사에 실패했어요. 직접 선택해 복사해 주세요');
-      });
-    });
-
-    $('copyLink').addEventListener('click', function () {
-      copyText(buildShareUrl()).then(function (ok) {
-        showToast(ok ? '공유 링크를 복사했어요' : '링크 복사에 실패했어요. 주소창의 링크를 복사해 주세요');
-      });
-    });
+    $('shareResult').addEventListener('click', function () { shareResult(); });
 
     window.addEventListener('scroll', updateMiniBar, { passive: true });
     window.addEventListener('resize', updateMiniBar);
@@ -3069,10 +3166,19 @@
   }
 
   loadState();
-  var fromQuery = applyQuery();
-  if (fromQuery) persistAll();
-  inferLegacyMode();
-  if (fromQuery) { state['fc27.mode'] = 'custom'; safeSet('fc27.mode', 'custom'); }
+  sharedView = hasShareQuery();
+  if (sharedView) {
+    /* 공유 링크 열람: 내 저장값과 섞이지 않도록 기본값에서 시작해 공유 파라미터만 메모리에 적용한다.
+       localStorage에는 전혀 쓰지 않는다. */
+    var keepTheme = state['fc27.theme'];
+    Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+    state['fc27.theme'] = keepTheme;
+    applyQuery();
+    state['fc27.mode'] = 'custom';
+  } else {
+    applyQuery();
+    inferLegacyMode();
+  }
   applyTheme();
   enhanceMoneyFields();
   hydrateAll();
@@ -3081,6 +3187,7 @@
   bindAll();
   buildQuickBar();
   updateStarter();
+  updateShareBanner();
   updateMiniBar();
 })();
 </script>
