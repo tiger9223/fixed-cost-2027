@@ -134,7 +134,8 @@
     --fill: #F3F4F6;
     --text: #111214;
     --quiet: #60656E;
-    --faint: #9AA0A8;
+    /* R4 QA: 다크·라이트 모두 4.5:1 이상이 되도록 회색 안내문(--faint)을 보정 */
+    --faint: #666C76;
     --key: #000000;
     --on-key: #FFFFFF;
     --bar-bg: rgb(255 255 255 / .93);
@@ -160,7 +161,7 @@
       --fill: rgb(255 255 255 / .07);
       --text: #F4F5F7;
       --quiet: #B6BAC4;
-      --faint: #7E8490;
+      --faint: #949BA9;
       --key: #F4F5F7;
       --on-key: #111214;
       --bar-bg: rgb(27 29 34 / .93);
@@ -176,7 +177,7 @@
     --fill: rgb(255 255 255 / .07);
     --text: #F4F5F7;
     --quiet: #B6BAC4;
-    --faint: #7E8490;
+    --faint: #949BA9;
     --key: #F4F5F7;
     --on-key: #111214;
     --bar-bg: rgb(27 29 34 / .93);
@@ -185,6 +186,9 @@
     --warn: #FF9A85;
   }
   *, *::before, *::after { box-sizing: border-box; }
+  /* R4 QA: 앵커 이동 시 제목·섹션이 화면 경계에 붙지 않도록 여백 확보 */
+  body[id], section[id], h2[id], h3[id], div[id], p[id] { scroll-margin-top: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -211,8 +215,8 @@
   .cap { margin: 0; color: var(--quiet); font-size: 12.5px; line-height: 1.45; }
   .top .cap { margin-top: 4px; }
   .reset {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
-    min-height: 44px; padding: 0 13px; border: 0; border-radius: 999px;
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 44px; min-height: 44px; padding: 0 13px; border: 0; border-radius: 999px;
     background: var(--card); color: var(--text);
     font: inherit; font-size: 13.5px; font-weight: 600;
     cursor: pointer; -webkit-appearance: none; appearance: none;
@@ -286,7 +290,7 @@
   .cbar-pct { flex: 0 0 32px; text-align: right; font-size: 11.5px; white-space: nowrap; }
   .cbar-track { height: 8px; margin-top: 4px; border-radius: 999px; background: var(--ink-track); overflow: hidden; }
   .cbar-fill { display: block; height: 100%; border-radius: 999px; transition: width .2s ease-out; }
-  .cbar.is-zero { opacity: .45; }
+  .cbar.is-zero { opacity: .7; }
   .hero-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.4; color: var(--ink-quiet); }
 
   /* sections */
@@ -308,7 +312,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .starter-badge .bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; }
-  .starter-badge.is-custom { background: #2E9E63; color: #FFFFFF; }
+  .starter-badge.is-custom { background: #24794C; color: #FFFFFF; }
   .starter-badge.is-custom .bdot { background: #FFFFFF; }
   .starter-hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
   .starter-privacy { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--quiet); }
@@ -337,7 +341,7 @@
   .na-toggle { flex: 0 0 auto; display: inline-flex; cursor: pointer; -webkit-user-select: none; user-select: none; }
   .na-chip {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+    min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
     background: var(--card); color: var(--quiet); font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap;
     transition: background .15s ease-out, color .15s ease-out, transform .12s ease-out;
   }
@@ -364,7 +368,7 @@
   }
   .quick-bar[hidden] { display: none; }
   .qchip {
-    flex: 0 0 auto; min-height: 40px; padding: 0 11px; border: 0; border-radius: 999px;
+    flex: 0 0 auto; min-height: 44px; padding: 0 11px; border: 0; border-radius: 999px;
     background: var(--fill); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap;
     cursor: pointer; -webkit-appearance: none; appearance: none;
   }
@@ -448,6 +452,47 @@
   .chk-act { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
   .chk-empty { margin: 0; padding: 12px 13px; border-radius: 12px; background: var(--fill); font-size: 12.5px; color: var(--quiet); }
   .chk-empty[hidden] { display: none; }
+  .chk-count[hidden], .chk-prog[hidden], .chk-alldone[hidden] { display: none; }
+  .chk-alldone {
+    margin: 10px 0 0; padding: 11px 13px; border-radius: 12px;
+    background: var(--fill); border-left: 4px solid var(--good);
+    font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--text);
+  }
+  /* R4: 구독 해지 .ics 캘린더 저장 */
+  .ics { margin-top: 12px; padding: 13px; border-radius: 12px; background: var(--fill); }
+  .ics[hidden] { display: none; }
+  .ics-title { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.4; }
+  .ics-hint { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .ics-list { margin-top: 6px; }
+  .ics-item { padding: 10px 0; border-top: 1px solid var(--line); }
+  .ics-item:first-child { border-top: 0; }
+  .ics-item[hidden] { display: none; }
+  .ics-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+  .ics-done-wrap {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px; min-width: 44px;
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+  }
+  .ics-name { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .ics-done-tag {
+    display: none; padding: 1px 6px; border-radius: 999px; background: var(--key); color: var(--on-key);
+    font-size: 10.5px; font-weight: 700; line-height: 1.4;
+  }
+  .ics-item[data-done="1"] .ics-done-tag { display: inline-block; }
+  .ics-day-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ics-day-lbl { font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .ics-day-field { width: 92px; max-width: none; min-height: 44px; padding: 0 8px; }
+  .ics-day-field input { font-size: 17px; text-align: center; padding: 10px 0; min-height: 44px; }
+  .ics-day-field input[aria-invalid="true"] { color: var(--warn); }
+  .ics-err { margin: 4px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--warn); }
+  .ics-err[hidden] { display: none; }
+  .ics-prev { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+  .ics-item[data-done="1"] .ics-prev { color: var(--quiet); }
+  .ics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ics-actions .act { flex: 1 1 auto; padding: 0 14px; }
+  .act:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .ics-reason { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .ics-reason:empty { display: none; }
+  .ics-note { margin-top: 8px; }
 
   /* housing: utilities fold + rent flow */
   .fold-btn {
@@ -493,14 +538,14 @@
   .pen-months-lbl { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
   .stepper { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
   .stepper button {
-    width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--fill); color: var(--text);
+    width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fill); color: var(--text);
     font: inherit; font-size: 19px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-appearance: none; appearance: none;
   }
   .stepper button:disabled { opacity: .35; cursor: default; }
   .stepper button:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .stepper button:active { transform: scale(.94); }
   .stepper input {
-    width: 42px; padding: 8px 0; border: 0; outline: 0; background: transparent; color: var(--text);
+    width: 44px; min-height: 44px; padding: 8px 0; border: 0; outline: 0; background: transparent; color: var(--text);
     font: inherit; font-size: 17px; font-weight: 800; text-align: center; scroll-margin-bottom: 120px; -webkit-appearance: none; appearance: none;
   }
   .stepper input::placeholder { color: var(--faint); font-weight: 600; }
@@ -620,7 +665,7 @@
   .etc-block { display: grid; gap: 4px; margin-top: 6px; }
   .etc-top { display: flex; gap: 8px; align-items: flex-start; }
   .etc-name-field { flex: 1 1 auto; width: auto; max-width: none; }
-  .etc-name-field input { text-align: left; font-size: 15px; font-weight: 500; }
+  .etc-name-field input { text-align: left; font-size: 16px; font-weight: 500; min-height: 44px; }
   .etc-amt-field { flex: 0 0 112px; width: 112px; max-width: none; }
   .sub-item.is-disabled { cursor: not-allowed; }
   .sub-item.is-disabled .sub-name, .sub-item.is-disabled .sub-amt, .sub-item.is-disabled .sub-label { opacity: .5; }
@@ -643,7 +688,7 @@
   details.faq[open] { background: var(--fill); border-color: transparent; }
   details.faq summary {
     list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-    padding: 12px 13px; cursor: pointer; font-size: 13.5px; font-weight: 600; line-height: 1.45;
+    min-height: 44px; padding: 12px 13px; cursor: pointer; font-size: 13.5px; font-weight: 600; line-height: 1.45;
   }
   details.faq summary::-webkit-details-marker { display: none; }
   details.faq summary::after {
@@ -664,7 +709,7 @@
   .foot-links { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
   .foot-link {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
+    min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
     background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 600; text-decoration: none;
     transition: transform .12s ease-out;
   }
@@ -716,7 +761,7 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
   .toast #toastMsg { min-width: 0; }
   .toast-act {
-    flex: 0 0 auto; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px;
+    flex: 0 0 auto; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
     background: var(--on-key); color: var(--key); font: inherit; font-size: 12.5px; font-weight: 800;
     white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none;
   }
@@ -792,7 +837,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -1415,7 +1460,22 @@
       <div class="chk-prog" id="chkProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="실행 확정 절약액 진행률"><i id="chkProgFill"></i></div>
     </div>
     <div class="chk-list" id="chkList"></div>
+    <p class="chk-alldone" id="chkAllDone" aria-live="polite" hidden></p>
     <p class="chk-empty" id="chkEmpty" hidden>지금은 절약액이 0원보다 큰 항목이 없어요. 위 입력값을 바꾸면 여기에 할 일이 나타나요.</p>
+    <!-- R4: 구독 해지 알림 .ics 캘린더 저장 -->
+    <div class="ics" id="icsBlock" hidden aria-labelledby="icsTitle">
+      <h3 class="ics-title" id="icsTitle">구독 해지 알림 캘린더에 넣기 (.ics)</h3>
+      <p class="ics-hint" id="icsHint">해지할 구독마다 ‘매월 결제일’을 넣으면 결제 전날 오전 9시에 알림을 만들어드려요. 해지한 구독은 ‘완료’로 체크하면 파일에서 빠져요.</p>
+      <div class="ics-list" id="icsList"></div>
+      <div class="ics-actions">
+        <button id="icsBtn" class="act act-primary ics-btn" type="button" aria-describedby="icsReason" disabled>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>캘린더 파일 받기 (.ics)</span>
+        </button>
+        <button id="icsCopyBtn" class="act ics-copy" type="button" aria-describedby="icsReason" disabled>날짜·문구 복사</button>
+      </div>
+      <p class="ics-reason" id="icsReason" aria-live="polite"></p>
+      <p class="cap ics-note" id="icsNote">결제일은 이 기기에만 저장되고 공유 링크·텍스트에는 들어가지 않아요. 금액은 파일에 넣지 않아요. 이미 캘린더에 넣었으면 기존 알림을 지우고 다시 받아 주세요.</p>
+    </div>
     <p class="cap" id="chkNote">체크한 항목의 절약액은 현재 입력값 기준으로 바로 다시 합산돼요. 체크 상태는 이 브라우저에만 저장됩니다.</p>
   </section>
 
@@ -1508,6 +1568,7 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button class="toast-act" id="toastAct" type="button" hidden>되돌리기</button></div>
+  <div class="sr-only" id="srSummary" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="quick-bar" id="quickBar" role="toolbar" aria-label="만원 단위 빠른 입력" hidden>
     <button class="qchip" type="button" data-add="10000">+1만</button>
     <button class="qchip" type="button" data-add="50000">+5만</button>
@@ -1677,6 +1738,23 @@
     { key: 'fc27.sub.watcha', amount: 7900, name: '왓챠' },
     { key: 'fc27.sub.naverplus', amount: 4900, name: '네이버플러스 멤버십' }
   ];
+  /* R4: 구독 해지 알림 .ics 대상 구독(해지 후보로 체크된 것마다 항목별 결제일 입력 1칸). id는 UID 기반 고정값. */
+  var ICS_SUBS = [
+    { id: 'netflix', key: 'fc27.sub.netflix', name: '넷플릭스' },
+    { id: 'youtube', key: 'fc27.sub.youtube', name: '유튜브 프리미엄' },
+    { id: 'coupang', key: 'fc27.sub.coupang', name: '쿠팡와우' },
+    { id: 'music', key: 'fc27.sub.music', name: '음악 스트리밍' },
+    { id: 'etc', key: 'fc27.sub.etc', name: '기타 구독', nameKey: 'fc27.sub.etcName', amountKey: 'fc27.sub.etcAmount' },
+    { id: 'tving', key: 'fc27.sub.tving', name: '티빙' },
+    { id: 'disney', key: 'fc27.sub.disney', name: '디즈니+' },
+    { id: 'wave', key: 'fc27.sub.wave', name: '웨이브' },
+    { id: 'watcha', key: 'fc27.sub.watcha', name: '왓챠' },
+    { id: 'naverplus', key: 'fc27.sub.naverplus', name: '네이버플러스 멤버십' }
+  ];
+  var ICS_KINDS = ['day', 'done', 'seq'];
+  var ICS_TZ_MS = 9 * 60 * 60 * 1000;
+  var ICS_UID_DOMAIN = '@tiger9223.github.io';
+  var ICS_FILE_NAME = 'fixed-cost-cancel.ics';
   /* 실행 체크리스트 항목: 절약액이 0원보다 큰 항목만 큰 순서대로 표시 */
   var CHK_ITEMS = [
     { id: 'rent', key: 'fc27.check.rent', name: '④ 월세 세액공제', dot: 'dot-rent' },
@@ -1686,6 +1764,8 @@
     { id: 'living', key: 'fc27.check.living', name: '⑤ 변동 생활비', dot: 'dot-living' }
   ];
   var chkRows = {};
+  var icsRows = {};
+  var summaryTimer = null;
   var TRANSIT_THRESHOLD = {
     local: { youth: 50000, general: 55000 },
     metro: { youth: 55000, general: 62000 }
@@ -1891,6 +1971,19 @@
       var n = d === '' ? NaN : parseInt(d, 10);
       state[k] = isNaN(n) ? def : Math.min(n, 9999999);
     });
+    /* R4: 구독 해지 .ics용 결제일·완료 체크·SEQUENCE */
+    ICS_SUBS.forEach(function (it) {
+      var dk = icsKey('day', it.id);
+      var dv = safeGet(dk);
+      var dvStr = dv == null ? '' : String(dv).slice(0, 4);
+      if (/^[0-9]+$/.test(dvStr)) dvStr = dvStr.replace(/^0+(?=[0-9])/, '');
+      state[dk] = dvStr;
+      var ok = icsKey('done', it.id);
+      state[ok] = safeGet(ok) === 'yes' ? 'yes' : 'no';
+      var sk = icsKey('seq', it.id);
+      var sn = parseInt(safeGet(sk), 10);
+      state[sk] = isNaN(sn) || sn < 0 ? 0 : Math.min(sn, 999999);
+    });
   }
 
   /* ---------- R3a: ④ 통신 위약금 손익분기 계산 ---------- */
@@ -1983,6 +2076,394 @@
     row.style.minHeight = '';
     var h = ml.offsetHeight;
     if (h > 0) row.style.minHeight = Math.max(17, h) + 'px';
+  }
+
+  /* ---------- R4: 구독 해지 .ics 캘린더 저장 ---------- */
+
+  function icsKey(kind, id) { return 'fc27.ics.' + kind + '.' + id; }
+  function icsSubAmount(it) { return it.amountKey ? state[it.amountKey] : it.amount; }
+  function icsSubName(it) { return it.nameKey ? (state[it.nameKey] || '기타 구독') : it.name; }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  /* Asia/Seoul(KST, 서머타임 없음 +9시간 고정) 벽시계 값 */
+  function kstPartsOf(date) {
+    var t = new Date(date.getTime() + ICS_TZ_MS);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), hh: t.getUTCHours(), mm: t.getUTCMinutes(), ss: t.getUTCSeconds() };
+  }
+  function kstDate(y, m, d, hh, mm, ss) {
+    return new Date(Date.UTC(y, m - 1, d, hh || 0, mm || 0, ss || 0) - ICS_TZ_MS);
+  }
+  function daysInIcsMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+  /* 빈 값 / 잘못된 값(0·32+·소수·문자) / 정상(1~31). 조용히 clamp하지 않는다. '05'→'5'는 input 단계에서 정규화. */
+  function parseIcsDay(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return { state: 'empty' };
+    if (!/^[0-9]{1,2}$/.test(s)) return { state: 'invalid' };
+    var n = parseInt(s, 10);
+    if (n < 1 || n > 31) return { state: 'invalid' };
+    return { state: 'ok', day: n };
+  }
+
+  /* 입력일 > 오늘 일자 → 이번 달 그 날, 입력일 <= 오늘 일자 → 다음 달 그 날(오늘이면 당일 안내).
+     그 달 말일을 넘기면 말일로 당김(비누적 31일 clamp).
+     알람은 결제 전날 09:00 KST. 이미 지났으면(결제일이 내일 + 오늘 09:00 경과) 지금+1시간으로
+     당기되 결제일 09:00을 넘지 않는다 — 알람 0개 방지. */
+  function computeIcsSchedule(day, now) {
+    var t = kstPartsOf(now);
+    var y = t.y, m = t.m, d = day;
+    var sameDay = false, rolled = false, clamped = false;
+    if (d > t.d) {
+      /* 이번 달 그 날 */
+    } else {
+      sameDay = d === t.d;
+      rolled = true;
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+    }
+    var dim = daysInIcsMonth(y, m);
+    if (d > dim) { d = dim; clamped = true; }
+    var pay9 = kstDate(y, m, d, 9, 0, 0);
+    var alarm = new Date(pay9.getTime() - 24 * 60 * 60 * 1000);
+    var pulled = false;
+    if (alarm.getTime() <= now.getTime()) {
+      var cand = Math.floor((now.getTime() + 60 * 60 * 1000) / 60000) * 60000;
+      if (cand > pay9.getTime()) cand = pay9.getTime();
+      alarm = new Date(cand);
+      pulled = true;
+    }
+    return { y: y, m: m, d: d, sameDay: sameDay, rolled: rolled, clamped: clamped, dim: dim, pay9: pay9, alarm: alarm, pulled: pulled };
+  }
+
+  function icsDateStr(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+  function icsAlarmText(date) {
+    var p = kstPartsOf(date);
+    var h12 = p.hh % 12;
+    if (h12 === 0) h12 = 12;
+    var period = p.hh < 12 ? '오전' : '오후';
+    var timeTxt = p.mm === 0 ? (h12 + '시') : (h12 + ':' + pad2(p.mm));
+    return p.m + '/' + p.d + ' ' + period + ' ' + timeTxt;
+  }
+
+  function icsItemView(it, now) {
+    var raw = String(state[icsKey('day', it.id)] || '');
+    var done = state[icsKey('done', it.id)] === 'yes';
+    var p = parseIcsDay(raw);
+    var out = { id: it.id, name: icsSubName(it), dayRaw: raw, done: done, pstate: p.state, valid: false, included: false, preview: '', err: '' };
+    if (p.state === 'invalid') out.err = '1~31 사이 숫자로 넣어 주세요';
+    if (done) {
+      out.preview = '완료로 체크해서 이 알림은 파일에서 빼요. (결제일은 그대로 저장돼요)';
+      return out;
+    }
+    if (p.state === 'invalid') {
+      out.preview = '잘못된 결제일이라 파일에서 빼요. 1~31 사이 숫자로 고치면 다시 들어가요.';
+      return out;
+    }
+    if (p.state === 'empty') {
+      out.preview = '매월 결제일을 넣으면 다음 결제일과 알림 시각을 알려드려요.';
+      return out;
+    }
+    var s = computeIcsSchedule(p.day, now);
+    out.valid = true;
+    out.included = true;
+    out.day = p.day;
+    out.schedule = s;
+    out.dateStr = icsDateStr(s.y, s.m, s.d);
+    out.alarmText = icsAlarmText(s.alarm);
+    var line = out.name + ' — ' + out.dateStr + ' 결제, ' + out.alarmText + ' 알림';
+    var notes = [];
+    if (s.sameDay) notes.push('오늘 결제일이라 다음 달로 잡았어요 — 오늘 결제는 직접 확인하세요');
+    if (s.clamped) notes.push(s.m + '월은 ' + s.dim + '일까지라 ' + s.d + '일로 잡았어요');
+    if (s.pulled) notes.push('전날 오전 9시 알림이 지나 알림을 앞당겼어요 (' + out.alarmText + ')');
+    out.preview = line + (notes.length ? ' · ' + notes.join(' · ') : '');
+    return out;
+  }
+
+  function collectIcs(now) {
+    var cands = [];
+    if (!isNa('subs')) {
+      ICS_SUBS.forEach(function (it) {
+        if (state[it.key] !== 'cut') return;
+        if (icsSubAmount(it) <= 0) return;
+        cands.push(it);
+      });
+    }
+    var views = cands.map(function (it) { return icsItemView(it, now); });
+    var included = [];
+    views.forEach(function (v) { if (v.included) included.push(v); });
+    var allDone = cands.length > 0 && cands.every(function (it) { return state[icsKey('done', it.id)] === 'yes'; });
+    var reason = '', enabled = false;
+    if (sharedView) reason = '공유받은 숫자로 보는 중이라 알림은 만들 수 없어요';
+    else if (state['fc27.mode'] !== 'custom') reason = '예시 구독이에요 — 내 구독을 넣으면 만들 수 있어요';
+    else if (allDone) reason = '다 체크해서 만들 알림이 없어요';
+    else if (included.length === 0) reason = '결제일을 넣으면 해지 알림을 만들어드려요';
+    else enabled = true;
+    return { cands: cands, views: views, included: included, allDone: allDone, enabled: enabled, reason: reason };
+  }
+
+  function buildIcsRows() {
+    var wrap = $('icsList');
+    if (!wrap) return;
+    ICS_SUBS.forEach(function (it) {
+      var el = document.createElement('div');
+      el.className = 'ics-item';
+      el.setAttribute('data-ics-item', it.id);
+      el.setAttribute('data-done', '0');
+      el.hidden = true;
+      var top = document.createElement('div');
+      top.className = 'ics-top';
+      var dw = document.createElement('label');
+      dw.className = 'ics-done-wrap';
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'sr-check ics-done';
+      chk.setAttribute('data-ics-done', it.id);
+      chk.setAttribute('aria-label', it.name + ' 해지 완료');
+      var cb = document.createElement('span');
+      cb.className = 'cb';
+      cb.setAttribute('aria-hidden', 'true');
+      cb.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+      var nm = document.createElement('span');
+      nm.className = 'ics-name';
+      nm.textContent = it.name;
+      var tag = document.createElement('span');
+      tag.className = 'ics-done-tag';
+      tag.textContent = '완료';
+      dw.appendChild(chk); dw.appendChild(cb); dw.appendChild(nm); dw.appendChild(tag);
+      top.appendChild(dw);
+      var dayWrap = document.createElement('div');
+      dayWrap.className = 'ics-day-wrap';
+      var lbl = document.createElement('label');
+      lbl.className = 'ics-day-lbl';
+      lbl.setAttribute('for', 'ics-day-' + it.id);
+      lbl.textContent = '매월 결제일';
+      var field = document.createElement('div');
+      field.className = 'field ics-day-field';
+      var inp = document.createElement('input');
+      inp.id = 'ics-day-' + it.id;
+      inp.type = 'text';
+      inp.setAttribute('inputmode', 'numeric');
+      inp.setAttribute('maxlength', '4');
+      inp.setAttribute('autocomplete', 'off');
+      inp.placeholder = '1~31';
+      inp.setAttribute('aria-label', it.name + ' 매월 결제일 (1~31)');
+      inp.setAttribute('aria-describedby', 'ics-err-' + it.id + ' ics-prev-' + it.id);
+      var unit = document.createElement('span');
+      unit.className = 'unit';
+      unit.setAttribute('aria-hidden', 'true');
+      unit.textContent = '일';
+      field.appendChild(inp); field.appendChild(unit);
+      dayWrap.appendChild(lbl); dayWrap.appendChild(field);
+      top.appendChild(dayWrap);
+      var err = document.createElement('p');
+      err.className = 'ics-err';
+      err.id = 'ics-err-' + it.id;
+      err.hidden = true;
+      var prev = document.createElement('p');
+      prev.className = 'ics-prev';
+      prev.id = 'ics-prev-' + it.id;
+      el.appendChild(top); el.appendChild(err); el.appendChild(prev);
+      wrap.appendChild(el);
+      icsRows[it.id] = { el: el, done: chk, input: inp, err: err, prev: prev, name: nm, tag: tag };
+      chk.addEventListener('change', function () {
+        var k = icsKey('done', it.id);
+        state[k] = chk.checked ? 'yes' : 'no';
+        safeSet(k, state[k]);
+        render();
+      });
+      inp.addEventListener('input', function () {
+        var raw = inp.value;
+        if (/^[0-9]+$/.test(raw)) {
+          var norm = raw.replace(/^0+(?=[0-9])/, '');
+          if (norm !== raw) { raw = norm; inp.value = norm; }
+        }
+        var k = icsKey('day', it.id);
+        state[k] = raw;
+        safeSet(k, raw);
+        render();
+      });
+    });
+  }
+
+  function renderIcs(now) {
+    var block = $('icsBlock');
+    if (!block) return;
+    var data = collectIcs(now);
+    ICS_SUBS.forEach(function (it) {
+      var row = icsRows[it.id];
+      if (!row) return;
+      row.el.hidden = data.cands.indexOf(it) === -1;
+    });
+    block.hidden = data.cands.length === 0;
+    if (data.cands.length === 0) return;
+    data.views.forEach(function (v) {
+      var row = icsRows[v.id];
+      if (!row) return;
+      row.name.textContent = v.name;
+      row.el.setAttribute('data-done', v.done ? '1' : '0');
+      if (row.done.checked !== v.done) row.done.checked = v.done;
+      row.done.disabled = sharedView;
+      row.input.disabled = sharedView;
+      if (row.input.value !== v.dayRaw) row.input.value = v.dayRaw;
+      row.done.setAttribute('aria-label', v.name + ' 해지 완료');
+      row.input.setAttribute('aria-label', v.name + ' 매월 결제일 (1~31)');
+      if (v.pstate === 'invalid') {
+        row.input.setAttribute('aria-invalid', 'true');
+        row.err.hidden = false;
+        row.err.textContent = v.err;
+      } else {
+        row.input.removeAttribute('aria-invalid');
+        row.err.hidden = true;
+        row.err.textContent = '';
+      }
+      row.prev.textContent = sharedView ? '' : v.preview;
+    });
+    var btn = $('icsBtn'), copyBtn = $('icsCopyBtn'), reasonEl = $('icsReason');
+    if (btn) btn.disabled = !data.enabled;
+    if (copyBtn) copyBtn.disabled = !data.enabled;
+    if (reasonEl) reasonEl.textContent = data.enabled ? '' : data.reason;
+  }
+
+  function icsUtcStamp(date) {
+    return date.getUTCFullYear() + pad2(date.getUTCMonth() + 1) + pad2(date.getUTCDate()) + 'T' +
+      pad2(date.getUTCHours()) + pad2(date.getUTCMinutes()) + pad2(date.getUTCSeconds()) + 'Z';
+  }
+  /* RFC 5545 TEXT 이스케이프: \ → \\, ; → \;, , → \,, 줄바꿈 → \n */
+  function icsEscapeText(s) {
+    return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
+  }
+  function utf8ByteLen(ch) {
+    var c = ch.codePointAt(0);
+    if (c < 0x80) return 1;
+    if (c < 0x800) return 2;
+    if (c < 0x10000) return 3;
+    return 4;
+  }
+  /* RFC 5545 75옥텟 폴딩: UTF-8 멀티바이트 경계와 백슬래시 이스케이프를 중간에서 자르지 않는다. */
+  function foldIcsLine(line) {
+    var out = [];
+    var chars = Array.from(line);
+    var cur = '', bytes = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      var b = utf8ByteLen(ch);
+      if (bytes + b > 75) {
+        var carry = '';
+        if (cur.charAt(cur.length - 1) === '\\') { carry = '\\'; cur = cur.slice(0, -1); }
+        out.push(cur);
+        cur = ' ' + carry + ch;
+        bytes = 1 + (carry ? 1 : 0) + b;
+      } else {
+        cur += ch;
+        bytes += b;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function buildIcsText(now, included) {
+    var lines = [];
+    lines.push('BEGIN:VCALENDAR');
+    lines.push('VERSION:2.0');
+    lines.push('PRODID:-//tiger9223//fixed-cost-2027//KO');
+    lines.push('CALSCALE:GREGORIAN');
+    lines.push('BEGIN:VTIMEZONE');
+    lines.push('TZID:Asia/Seoul');
+    lines.push('BEGIN:STANDARD');
+    lines.push('DTSTART:19700101T000000');
+    lines.push('TZOFFSETFROM:+0900');
+    lines.push('TZOFFSETTO:+0900');
+    lines.push('TZNAME:KST');
+    lines.push('END:STANDARD');
+    lines.push('END:VTIMEZONE');
+    var stamp = icsUtcStamp(now);
+    included.forEach(function (v) {
+      var s = v.schedule;
+      var title = '구독 해지 확인 — ' + v.name;
+      var desc = v.name + ' 결제일(매월 ' + v.day + '일) 전날 알림이에요. 해지 여부를 확인하고 필요하면 해지 신청하세요.';
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:fixed-cost-2027-' + v.id + ICS_UID_DOMAIN);
+      lines.push('DTSTAMP:' + stamp);
+      lines.push('DTSTART;TZID=Asia/Seoul:' + s.y + pad2(s.m) + pad2(s.d) + 'T090000');
+      lines.push('DTEND;TZID=Asia/Seoul:' + s.y + pad2(s.m) + pad2(s.d) + 'T093000');
+      lines.push('SEQUENCE:' + (v.seq || 0));
+      lines.push('SUMMARY:' + icsEscapeText(title));
+      lines.push('DESCRIPTION:' + icsEscapeText(desc));
+      lines.push('BEGIN:VALARM');
+      lines.push('ACTION:DISPLAY');
+      lines.push('DESCRIPTION:' + icsEscapeText(title));
+      lines.push('TRIGGER;VALUE=DATE-TIME:' + icsUtcStamp(s.alarm));
+      lines.push('END:VALARM');
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    var out = [];
+    lines.forEach(function (ln) {
+      var folded = foldIcsLine(ln);
+      for (var i = 0; i < folded.length; i++) out.push(folded[i]);
+    });
+    return out.join('\r\n') + '\r\n';
+  }
+
+  function buildIcsCopyText(included) {
+    var lines = ['구독 해지 알림 — 캘린더에 직접 추가해 주세요'];
+    included.forEach(function (v) {
+      lines.push('• ' + v.name + ' — ' + v.dateStr + ' 결제, ' + v.alarmText + ' 알림');
+      var s = v.schedule;
+      if (s.sameDay) lines.push('  · 오늘 결제일이라 다음 달로 잡았어요');
+      if (s.clamped) lines.push('  · ' + s.m + '월은 ' + s.dim + '일까지라 ' + s.d + '일로 잡았어요');
+      if (s.pulled) lines.push('  · 전날 오전 9시 알림이 지나 앞당겼어요 (' + v.alarmText + ')');
+    });
+    return lines.join('\n');
+  }
+
+  function onIcsDownload() {
+    if (sharedView) return;
+    var now = new Date();
+    var data = collectIcs(now);
+    if (!data.enabled) return;
+    data.included.forEach(function (v) {
+      var k = icsKey('seq', v.id);
+      var next = (parseInt(state[k], 10) || 0) + 1;
+      state[k] = next;
+      safeSet(k, String(next));
+      v.seq = next;
+    });
+    var text = buildIcsText(now, data.included);
+    try {
+      var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = ICS_FILE_NAME;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+    } catch (e) {}
+    showToast('파일을 열면 캘린더에 추가돼요 (안 열리면 기본 브라우저로 열어보세요)');
+  }
+
+  function onIcsCopy() {
+    if (sharedView) return;
+    var now = new Date();
+    var data = collectIcs(now);
+    if (!data.enabled) return;
+    copyText(buildIcsCopyText(data.included)).then(function (ok) {
+      showToast(ok ? '날짜와 문구를 복사했어요' : '복사에 실패했어요. 직접 선택해 복사해 주세요');
+    });
+  }
+
+  /* R4: 결과 영역 aria-live 낭독은 키스트로크마다 울리지 않도록 디바운스(500ms) */
+  function scheduleSummaryAnnounce(annual, monthly) {
+    if (summaryTimer) clearTimeout(summaryTimer);
+    summaryTimer = setTimeout(function () {
+      summaryTimer = null;
+      var el = $('srSummary');
+      if (el) el.textContent = '연 절약 가능액 ' + won(annual) + ', 월 ' + won(monthly) + '으로 계산했어요.';
+    }, 500);
   }
 
   /* ---------- render ---------- */
@@ -2383,9 +2864,29 @@
     chkList.forEach(function (e) { chkTotalY += e.d.y; });
     var chkPct = chkTotalY > 0 ? Math.round(doneY / chkTotalY * 100) : 0;
     $('chkDone').textContent = '(월 ' + won(doneM) + ' · 연 ' + won(doneY) + ')';
-    $('chkCount').textContent = doneCount + '/' + chkList.length + '개 완료 · ' + chkPct + '%';
+    var chkM = chkList.length;
+    var chkCountEl = $('chkCount'), chkProgEl = $('chkProg'), chkAllEl = $('chkAllDone');
+    chkCountEl.textContent = doneCount + '/' + chkM + '개 완료 · ' + chkPct + '%';
+    /* R4: 항목이 0개(m=0)면 n/m 표시를 숨긴다 */
+    chkCountEl.hidden = chkM === 0;
+    chkProgEl.hidden = chkM === 0;
     $('chkProgFill').style.width = chkPct + '%';
-    $('chkProg').setAttribute('aria-valuenow', String(chkPct));
+    chkProgEl.setAttribute('aria-valuenow', String(chkPct));
+    /* R4: 체크리스트 완료감 — 전부 체크(n===m>0) 또는 연 절약액 0원 분기 */
+    if (chkAllEl) {
+      if (chkM === 0) {
+        chkAllEl.hidden = false;
+        chkAllEl.textContent = '다 확인했어요 — 줄일 곳이 거의 없어요';
+      } else if (doneCount === chkM) {
+        chkAllEl.hidden = false;
+        chkAllEl.textContent = doneY > 0
+          ? '다 했어요 — 체크한 항목 기준 연 ' + won(doneY) + ' 절약 예정이에요'
+          : '다 확인했어요 — 줄일 곳이 거의 없어요';
+      } else {
+        chkAllEl.hidden = true;
+        chkAllEl.textContent = '';
+      }
+    }
 
     /* 최우선 절약 추천 배지: 5개 영역 중 연 절약액이 가장 큰 카드에 자동 표시 */
     lastSummary = {
@@ -2422,6 +2923,10 @@
       hintEl.textContent = koreanWon(v);
       hintEl.classList.toggle('is-zero', v <= 0);
     });
+
+    /* R4: 구독 해지 .ics 미리보기·버튼 상태 · 결과 aria-live 디바운스 */
+    renderIcs(new Date());
+    scheduleSummaryAnnounce(annual, monthly);
   }
 
   /* ---------- hydrate (no writes) ---------- */
@@ -2639,6 +3144,13 @@
     undoSnap = null;
     state = JSON.parse(JSON.stringify(snap));
     Object.keys(DEFAULTS).forEach(function (k) { safeSet(k, String(state[k])); });
+    /* R4: 구독 해지 .ics 결제일·완료·SEQUENCE도 되돌린다 */
+    ICS_SUBS.forEach(function (it) {
+      ICS_KINDS.forEach(function (kind) {
+        var k = icsKey(kind, it.id);
+        safeSet(k, String(state[k] == null ? '' : state[k]));
+      });
+    });
     hydrateAll();
     render();
     updateStarter();
@@ -2652,6 +3164,13 @@
       if (keepTheme && k === 'fc27.theme') return;
       safeRemove(k);
       state[k] = DEFAULTS[k];
+    });
+    ICS_SUBS.forEach(function (it) {
+      ICS_KINDS.forEach(function (kind) {
+        var k = icsKey(kind, it.id);
+        safeRemove(k);
+        state[k] = kind === 'day' ? '' : (kind === 'seq' ? 0 : 'no');
+      });
     });
     if (keepTheme) state['fc27.theme'] = savedTheme;
     if (window.history && history.replaceState && window.location.search) {
@@ -3146,6 +3665,12 @@
 
     $('shareResult').addEventListener('click', function () { shareResult(); });
 
+    /* R4: 구독 해지 .ics 다운로드·문구 복사 */
+    var icsBtnEl = $('icsBtn');
+    if (icsBtnEl) icsBtnEl.addEventListener('click', onIcsDownload);
+    var icsCopyBtnEl = $('icsCopyBtn');
+    if (icsCopyBtnEl) icsCopyBtnEl.addEventListener('click', onIcsCopy);
+
     window.addEventListener('scroll', updateMiniBar, { passive: true });
     window.addEventListener('resize', updateMiniBar);
 
@@ -3169,9 +3694,14 @@
   sharedView = hasShareQuery();
   if (sharedView) {
     /* 공유 링크 열람: 내 저장값과 섞이지 않도록 기본값에서 시작해 공유 파라미터만 메모리에 적용한다.
-       localStorage에는 전혀 쓰지 않는다. */
+       localStorage에는 전혀 쓰지 않는다. R4 결제일·완료·SEQUENCE도 내 저장값을 읽지 않고 비운다. */
     var keepTheme = state['fc27.theme'];
     Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+    ICS_SUBS.forEach(function (it) {
+      state[icsKey('day', it.id)] = '';
+      state[icsKey('done', it.id)] = 'no';
+      state[icsKey('seq', it.id)] = 0;
+    });
     state['fc27.theme'] = keepTheme;
     applyQuery();
     state['fc27.mode'] = 'custom';
@@ -3183,6 +3713,7 @@
   enhanceMoneyFields();
   hydrateAll();
   buildCheckRows();
+  buildIcsRows();
   render();
   bindAll();
   buildQuickBar();
