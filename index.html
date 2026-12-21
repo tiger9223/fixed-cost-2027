@@ -288,6 +288,82 @@
   .card { min-width: 0; padding: 18px; border-radius: 20px; background: var(--card); }
   .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .card-icon { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 11px; }
+
+  /* R2: 시작 바 (예시 숫자 / 내 숫자로 입력 중) */
+  .starter {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+  }
+  .starter-info { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+  .starter-badge {
+    justify-self: start; display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    padding: 4px 11px; border-radius: 999px; background: var(--fill); color: var(--text);
+    font-size: 12.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .starter-badge .bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; }
+  .starter-badge.is-custom { background: #2E9E63; color: #FFFFFF; }
+  .starter-badge.is-custom .bdot { background: #FFFFFF; }
+  .starter-hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .starter-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .starter-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--fill); color: var(--text); font: inherit; font-size: 13px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none;
+    transition: transform .12s ease-out;
+  }
+  .starter-btn.primary { background: var(--key); color: var(--on-key); border-color: transparent; }
+  .starter-btn:active { transform: scale(.97); }
+  .starter-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .starter-btn[hidden] { display: none; }
+
+  /* R2: 섹션 헤더 도구 (손댐 체크 + 해당 없어요 토글) */
+  .head-main { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .head-main h2 { min-width: 0; }
+  .sec-done {
+    flex: 0 0 auto; display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+    background: #2E9E63; color: #FFFFFF;
+  }
+  .sec-done .glyph { width: 12px; height: 12px; }
+  .sec-done[hidden] { display: none; }
+  .na-toggle { flex: 0 0 auto; display: inline-flex; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .na-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--quiet); font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    transition: background .15s ease-out, color .15s ease-out, transform .12s ease-out;
+  }
+  .na-toggle input:checked ~ .na-chip { background: var(--key); color: var(--on-key); border-color: transparent; }
+  .na-toggle input:focus-visible ~ .na-chip { outline: 2px solid var(--key); outline-offset: 2px; }
+  .na-toggle:active .na-chip { transform: scale(.96); }
+  .card.is-na .sec-body { display: none; }
+  .card.is-na .card-head { margin-bottom: 0; }
+  .card.is-na .card-icon, .card.is-na .card-head h2 { opacity: .5; }
+  .sec-na-note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .sec-na-note[hidden] { display: none; }
+
+  /* R2: 금액 칸 아래 한글 읽기 힌트 + 만원 퀵칩 */
+  .money-col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 0; }
+  .money-col .field { width: 150px; max-width: none; }
+  .etc-top .money-col { flex: 0 0 112px; width: 112px; }
+  .etc-top .money-col .field { width: 112px; }
+  .money-hint { display: block; min-height: 15px; font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--quiet); text-align: right; white-space: nowrap; }
+  .money-hint.is-zero { color: var(--faint); font-weight: 500; }
+  .quick-bar {
+    position: fixed; z-index: 45; display: flex; align-items: center; gap: 4px;
+    max-width: calc(100vw - 16px); padding: 5px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(0 0 0 / .18);
+  }
+  .quick-bar[hidden] { display: none; }
+  .qchip {
+    flex: 0 0 auto; min-height: 40px; padding: 0 11px; border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap;
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+  }
+  .qchip:active { transform: scale(.95); }
+  .qchip:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .qchip-clear { background: transparent; color: var(--quiet); }
   .card-icon svg { width: 20px; height: 20px; display: block; }
   .ci-phone { background: #DCEFFF; color: #175E9E; }
   .ci-subs { background: #EDE6FF; color: #5A3FA8; }
@@ -307,7 +383,7 @@
   .field input {
     flex: 1 1 auto; width: 100%; min-width: 0; padding: 10px 0; border: 0; outline: 0;
     background: transparent; color: var(--text); font: inherit;
-    font-size: 17px; font-weight: 700; text-align: right;
+    font-size: 17px; font-weight: 700; text-align: right; scroll-margin-bottom: 120px;
   }
   .field input::placeholder { color: var(--faint); font-weight: 500; }
   .field .unit { flex: 0 0 auto; font-size: 13.5px; color: var(--quiet); }
@@ -468,7 +544,7 @@
   .sr-check:focus-visible ~ .cb { outline: 2px solid var(--key); outline-offset: 2px; }
   .sub-item:active .cb { transform: scale(.9); }
   .etc-block { display: grid; gap: 4px; margin-top: 6px; }
-  .etc-top { display: flex; gap: 8px; align-items: center; }
+  .etc-top { display: flex; gap: 8px; align-items: flex-start; }
   .etc-name-field { flex: 1 1 auto; width: auto; max-width: none; }
   .etc-name-field input { text-align: left; font-size: 15px; font-weight: 500; }
   .etc-amt-field { flex: 0 0 112px; width: 112px; max-width: none; }
@@ -538,12 +614,20 @@
   /* 토스트 */
   .toast {
     position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 40;
-    max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px;
+    width: max-content; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px;
     background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 700; text-align: center;
     opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
     transition: opacity .18s ease-out, transform .18s ease-out;
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast #toastMsg { min-width: 0; }
+  .toast-act {
+    flex: 0 0 auto; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px;
+    background: var(--on-key); color: var(--key); font: inherit; font-size: 12.5px; font-weight: 800;
+    white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none;
+  }
+  .toast-act[hidden] { display: none; }
+  .toast-act:focus-visible { outline: 2px solid var(--on-key); outline-offset: 2px; }
 
   /* 모바일 고정 미니 요약바 */
   .mini-bar {
@@ -573,6 +657,10 @@
   @media (max-width: 380px) {
     .wrap { padding-left: 10px; padding-right: 10px; }
     .card { padding: 16px 13px; }
+    .starter { padding: 11px 12px; }
+    .starter-btn { flex: 1 1 auto; padding: 0 10px; font-size: 12.5px; }
+    .na-chip { padding: 0 8px; font-size: 11.5px; }
+    .qchip { padding: 0 10px; font-size: 12px; }
     .seg { gap: 2px; padding: 3px; }
     .seg.plan { border-radius: 16px; }
     .seg.plan button { padding: 6px 0; font-size: 11.5px; line-height: 1.2; letter-spacing: -0.045em; border-radius: 13px; }
@@ -715,13 +803,34 @@
 
   <div class="sections">
 
+    <!-- R2: 시작 바 (예시 숫자 ↔ 내 숫자로 입력 중) -->
+    <section class="starter" id="starter" aria-label="내 숫자로 입력 시작하기">
+      <div class="starter-info">
+        <span class="starter-badge" id="starterBadge" role="status" aria-live="polite"><span class="bdot" aria-hidden="true"></span><span id="starterBadgeTxt">예시 숫자예요</span></span>
+        <p class="starter-hint" id="starterHint">지금 보이는 금액은 예시 숫자예요. 내 숫자로 바꾸거나 ‘내 금액으로 비우기’로 지운 뒤 다시 넣어 보세요.</p>
+      </div>
+      <div class="starter-actions">
+        <button id="clearMoneyBtn" class="starter-btn primary" type="button">내 금액으로 비우기</button>
+        <button id="exampleBtn" class="starter-btn" type="button" hidden>예시 다시 채우기</button>
+      </div>
+    </section>
+
     <!-- ① 통신비 -->
-    <section class="card" aria-labelledby="h-phone">
+    <section class="card" data-sec="phone" aria-labelledby="h-phone">
       <div class="card-head">
         <span class="card-icon ci-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 5.5h4"/><circle cx="12" cy="18" r=".9" fill="currentColor" stroke="none"/></svg></span>
-        <h2 id="h-phone">① 통신비</h2>
-        <span class="top-badge" id="topPhone" hidden>★ 최우선 절약 추천</span>
+        <div class="head-main">
+          <h2 id="h-phone">① 통신비</h2>
+          <span class="sec-done" id="donePhone" hidden title="내 숫자로 손댄 항목"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span class="top-badge" id="topPhone" hidden>★ 최우선 절약 추천</span>
+        </div>
+        <label class="na-toggle" title="이 항목이 나에게 해당 없어요">
+          <input class="sr-check na-check" type="checkbox" data-na="phone" aria-label="① 통신비 해당 없어요">
+          <span class="na-chip">해당 없어요</span>
+        </label>
       </div>
+      <p class="sec-na-note" id="naNote-phone" hidden>‘해당 없어요’로 접었어요. 계산에서 0원으로 처리되고, 다시 누르면 이전 입력값이 돌아와요.</p>
+      <div class="sec-body">
       <div class="row">
         <label for="in-phone">현재 내는 통신비 (월)</label>
         <div class="field">
@@ -753,15 +862,25 @@
         <p class="cap" id="phoneNote">월 47,000원 · 연 564,000원 이득! 알뜰폰 전환 유리</p>
       </div>
       <p class="cap">알뜰폰 시세는 데이터 구간별 대표 월 요금 기준이에요. 위약금·가입비는 빼고 계산했어요.</p>
+      </div>
     </section>
 
     <!-- ② OTT·멤버십 구독 -->
-    <section class="card" aria-labelledby="h-subs">
+    <section class="card" data-sec="subs" aria-labelledby="h-subs">
       <div class="card-head">
         <span class="card-icon ci-subs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><path d="M8 3.5 12 7l4-3.5M10 18.5v2h4v-2"/><path d="m10.4 10.2 3.7 2.2-3.7 2.2z" fill="currentColor" stroke="none"/></svg></span>
-        <h2 id="h-subs">② OTT·멤버십 구독</h2>
-        <span class="top-badge" id="topSubs" hidden>★ 최우선 절약 추천</span>
+        <div class="head-main">
+          <h2 id="h-subs">② OTT·멤버십 구독</h2>
+          <span class="sec-done" id="doneSubs" hidden title="내 숫자로 손댄 항목"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span class="top-badge" id="topSubs" hidden>★ 최우선 절약 추천</span>
+        </div>
+        <label class="na-toggle" title="이 항목이 나에게 해당 없어요">
+          <input class="sr-check na-check" type="checkbox" data-na="subs" aria-label="② OTT·멤버십 구독 해당 없어요">
+          <span class="na-chip">해당 없어요</span>
+        </label>
       </div>
+      <p class="sec-na-note" id="naNote-subs" hidden>‘해당 없어요’로 접었어요. 계산에서 0원으로 처리되고, 다시 누르면 이전 입력값이 돌아와요.</p>
+      <div class="sec-body">
       <p class="cap">해지할 구독의 <strong>해지 후보</strong>를 눌러 체크하고, 쓰는 OTT·멤버십이 더 있으면 <strong>더 추가하기</strong>에서 골라 보세요.</p>
       <div class="sub-list">
         <label class="sub-item" data-cut="0">
@@ -883,15 +1002,25 @@
         </div>
         <p class="cap" id="subsNote">유지 중인 구독 월 28,400원</p>
       </div>
+      </div>
     </section>
 
     <!-- ③ 교통비 -->
-    <section class="card" aria-labelledby="h-transit">
+    <section class="card" data-sec="transit" aria-labelledby="h-transit">
       <div class="card-head">
         <span class="card-icon ci-transit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.6"/><path d="M2.8 9.5h18.4M6.5 14.7H11M14 14.7h3.5"/></svg></span>
-        <h2 id="h-transit">③ 교통비<span class="h-sub">모두의카드(K-패스) 환급</span></h2>
-        <span class="top-badge" id="topTransit" hidden>★ 최우선 절약 추천</span>
+        <div class="head-main">
+          <h2 id="h-transit">③ 교통비<span class="h-sub">모두의카드(K-패스) 환급</span></h2>
+          <span class="sec-done" id="doneTransit" hidden title="내 숫자로 손댄 항목"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span class="top-badge" id="topTransit" hidden>★ 최우선 절약 추천</span>
+        </div>
+        <label class="na-toggle" title="이 항목이 나에게 해당 없어요">
+          <input class="sr-check na-check" type="checkbox" data-na="transit" aria-label="③ 교통비 해당 없어요">
+          <span class="na-chip">해당 없어요</span>
+        </label>
       </div>
+      <p class="sec-na-note" id="naNote-transit" hidden>‘해당 없어요’로 접었어요. 계산에서 0원으로 처리되고, 다시 누르면 이전 입력값이 돌아와요.</p>
+      <div class="sec-body">
       <div class="row">
         <label for="in-transit">월 대중교통비</label>
         <div class="field">
@@ -932,15 +1061,25 @@
         <p class="cap" id="transitNote" style="margin-top:8px">월 15회 이상 이용 기준으로 계산했어요.</p>
       </div>
       <p class="cap">월 15회 이상 이용 기준 · 일반형은 1회 3,000원 미만 통행 기준이에요. 광역버스·GTX 등 1회 3,000원 이상 수단까지 포함하는 플러스형(기준금액: 일반 지방권 청년 8만 5천 원·일반 9만 5천 원, 수도권 청년 9만 원·일반 10만 원)은 이 계산기에 반영하지 않으셨어요. K-패스 앱에서 실제 환급액을 확인하세요.</p>
+      </div>
     </section>
 
     <!-- ④ 월세·관리비 -->
-    <section class="card" aria-labelledby="h-rent">
+    <section class="card" data-sec="rent" aria-labelledby="h-rent">
       <div class="card-head">
         <span class="card-icon ci-rent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 9.8v9.7h13V9.8"/><circle cx="12" cy="14.5" r="2.4"/><path d="M12 13.3v2.5M10.8 14.1h2.4"/></svg></span>
-        <h2 id="h-rent">④ 월세·관리비<span class="h-sub">월세 세액공제 · 주거비</span></h2>
-        <span class="top-badge" id="topRent" hidden>★ 최우선 절약 추천</span>
+        <div class="head-main">
+          <h2 id="h-rent">④ 월세·관리비<span class="h-sub">월세 세액공제 · 주거비</span></h2>
+          <span class="sec-done" id="doneRent" hidden title="내 숫자로 손댄 항목"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span class="top-badge" id="topRent" hidden>★ 최우선 절약 추천</span>
+        </div>
+        <label class="na-toggle" title="이 항목이 나에게 해당 없어요">
+          <input class="sr-check na-check" type="checkbox" data-na="rent" aria-label="④ 월세·관리비 해당 없어요">
+          <span class="na-chip">해당 없어요</span>
+        </label>
       </div>
+      <p class="sec-na-note" id="naNote-rent" hidden>‘해당 없어요’로 접었어요. 계산에서 0원으로 처리되고, 다시 누르면 이전 입력값이 돌아와요.</p>
+      <div class="sec-body">
       <div class="row">
         <label for="in-rent">순수 월세</label>
         <div class="field">
@@ -1024,15 +1163,25 @@
         <p class="cap" id="housingBreak">월세 700,000원 + 관리비 80,000원</p>
       </div>
       <p class="cap">2027년 1월 1일 이후 지급하는 월세분부터 한도 연 1,400만 원·청년 17%(2027~2029 한시)가 적용돼요. 무주택 세대주·전입신고·국민주택규모(또는 기준시가 4억 원 이하) 요건을 갖췄을 때이며, 실제 환급액은 결정세액에 따라 달라져요.</p>
+      </div>
     </section>
 
     <!-- ⑤ 변동 생활비(가계부) -->
-    <section class="card card-living" aria-labelledby="h-living">
+    <section class="card card-living" data-sec="living" aria-labelledby="h-living">
       <div class="card-head">
         <span class="card-icon ci-living" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M9.2 12.2h5.6M9.2 15.2h3.8"/></svg></span>
-        <h2 id="h-living">⑤ 변동 생활비<span class="h-sub">식비·생활비 가계부</span></h2>
-        <span class="top-badge" id="topLiving" hidden>★ 최우선 절약 추천</span>
+        <div class="head-main">
+          <h2 id="h-living">⑤ 변동 생활비<span class="h-sub">식비·생활비 가계부</span></h2>
+          <span class="sec-done" id="doneLiving" hidden title="내 숫자로 손댄 항목"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span class="top-badge" id="topLiving" hidden>★ 최우선 절약 추천</span>
+        </div>
+        <label class="na-toggle" title="이 항목이 나에게 해당 없어요">
+          <input class="sr-check na-check" type="checkbox" data-na="living" aria-label="⑤ 변동 생활비 해당 없어요">
+          <span class="na-chip">해당 없어요</span>
+        </label>
       </div>
+      <p class="sec-na-note" id="naNote-living" hidden>‘해당 없어요’로 접었어요. 계산에서 0원으로 처리되고, 다시 누르면 이전 입력값이 돌아와요.</p>
+      <div class="sec-body">
       <p class="cap" style="margin-bottom:2px">통장·카드 내역에서 나간 이번 달 금액을 넣고, 항목마다 줄일 목표를 눌러 보세요.</p>
       <div class="liv-grid">
         <div class="liv-item">
@@ -1092,6 +1241,7 @@
         <p class="cap" id="livingNote">지금 생활비 월 630,000원. 절감 목표를 누르면 절약액이 바로 계산돼요.</p>
       </div>
       <p class="cap">카드·계좌 내역을 불러오지 않고 직접 입력한 금액만 계산해요.</p>
+      </div>
     </section>
 
   </div>
@@ -1201,7 +1351,13 @@
       <div class="mini-item"><span class="mini-k">연 절약 가능액</span><span class="mini-v" id="miniAnnual">2,577,480원</span></div>
     </div>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button class="toast-act" id="toastAct" type="button" hidden>되돌리기</button></div>
+  <div class="quick-bar" id="quickBar" role="toolbar" aria-label="만원 단위 빠른 입력" hidden>
+    <button class="qchip" type="button" data-add="10000">+1만</button>
+    <button class="qchip" type="button" data-add="50000">+5만</button>
+    <button class="qchip" type="button" data-add="100000">+10만</button>
+    <button class="qchip qchip-clear" type="button" data-clear="1">지우기</button>
+  </div>
 </main>
 
 <script>
@@ -1249,6 +1405,17 @@
     'fc27.check.subs': 'no',
     'fc27.check.transit': 'no',
     'fc27.check.living': 'no',
+    'fc27.na.phone': 'no',
+    'fc27.na.subs': 'no',
+    'fc27.na.transit': 'no',
+    'fc27.na.rent': 'no',
+    'fc27.na.living': 'no',
+    'fc27.touched.phone': 'no',
+    'fc27.touched.subs': 'no',
+    'fc27.touched.transit': 'no',
+    'fc27.touched.rent': 'no',
+    'fc27.touched.living': 'no',
+    'fc27.mode': 'example',
     'fc27.theme': ''
   };
   var ENUMS = {
@@ -1277,6 +1444,17 @@
     'fc27.check.subs': ['no', 'yes'],
     'fc27.check.transit': ['no', 'yes'],
     'fc27.check.living': ['no', 'yes'],
+    'fc27.na.phone': ['no', 'yes'],
+    'fc27.na.subs': ['no', 'yes'],
+    'fc27.na.transit': ['no', 'yes'],
+    'fc27.na.rent': ['no', 'yes'],
+    'fc27.na.living': ['no', 'yes'],
+    'fc27.touched.phone': ['no', 'yes'],
+    'fc27.touched.subs': ['no', 'yes'],
+    'fc27.touched.transit': ['no', 'yes'],
+    'fc27.touched.rent': ['no', 'yes'],
+    'fc27.touched.living': ['no', 'yes'],
+    'fc27.mode': ['example', 'custom'],
     'fc27.theme': ['', 'light', 'dark']
   };
   var MONEY_INPUTS = [
@@ -1295,6 +1473,21 @@
     ['in-living-shop', 'fc27.living.shop']
   ];
   var UTIL_KEYS = ['fc27.util.elec', 'fc27.util.gas', 'fc27.util.water', 'fc27.util.net'];
+  /* R2: 섹션별 '해당 없어요' · 손댐 · 비우기 정의 */
+  var SECTION_IDS = ['phone', 'subs', 'transit', 'rent', 'living'];
+  var SECTION_KEYS = {
+    phone: ['fc27.phone', 'fc27.phoneBundle', 'fc27.phonePlan'],
+    subs: ['fc27.sub.netflix', 'fc27.sub.youtube', 'fc27.sub.coupang', 'fc27.sub.music', 'fc27.sub.etcName', 'fc27.sub.etcAmount', 'fc27.sub.etc', 'fc27.sub.tving', 'fc27.sub.disney', 'fc27.sub.wave', 'fc27.sub.watcha', 'fc27.sub.naverplus'],
+    transit: ['fc27.transit', 'fc27.transitRegion', 'fc27.transitType', 'fc27.transit15'],
+    rent: ['fc27.rent', 'fc27.maint', 'fc27.util.elec', 'fc27.util.gas', 'fc27.util.water', 'fc27.util.net', 'fc27.utilMode', 'fc27.rentBand', 'fc27.rentYouth'],
+    living: ['fc27.living.food', 'fc27.living.eatout', 'fc27.living.shop', 'fc27.living.foodCut', 'fc27.living.eatoutCut', 'fc27.living.shopCut']
+  };
+  /* '내 금액으로 비우기'가 비우는 9개 금액 칸: 통신 2 + 구독 기타 1 + 교통 1 + 월세·관리비 2 + 생활비 3 */
+  var CLEAR_MONEY = [
+    ['in-phone', 'fc27.phone'], ['in-phone-bundle', 'fc27.phoneBundle'], ['in-etc-amt', 'fc27.sub.etcAmount'],
+    ['in-transit', 'fc27.transit'], ['in-rent', 'fc27.rent'], ['in-maint', 'fc27.maint'],
+    ['in-living-food', 'fc27.living.food'], ['in-living-eatout', 'fc27.living.eatout'], ['in-living-shop', 'fc27.living.shop']
+  ];
   /* 공유 링크(URL 쿼리)에 담는 입력값 목록: [쿼리 키, localStorage 키] */
   var PARAM_MAP = [
     ['p', 'fc27.phone'], ['pb', 'fc27.phoneBundle'], ['pp', 'fc27.phonePlan'],
@@ -1349,6 +1542,9 @@
 
   var state = {};
   var lastSummary = null;
+  var moneyHints = {};
+  var undoSnap = null;
+  var quickBar = null, quickPair = null, quickByEl = {};
 
   function $(id) { return document.getElementById(id); }
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -1367,6 +1563,78 @@
   function man(n) {
     var w = n / 10000;
     return String(Math.round(w * 10) / 10).replace(/\.0$/, '') + '만원';
+  }
+  /* R2: 금액을 한글로 읽어 주는 힌트 (700000 → 70만 원, 69000 → 6만 9,000원) */
+  function koreanWon(n) {
+    n = Math.max(0, Math.round(Number(n) || 0));
+    if (n === 0) return '0원';
+    var manPart = Math.floor(n / 10000);
+    var rest = n % 10000;
+    if (manPart > 0 && rest === 0) return fmt(manPart) + '만 원';
+    if (manPart > 0) return fmt(manPart) + '만 ' + fmt(rest) + '원';
+    return fmt(n) + '원';
+  }
+
+  function isNa(id) { return state['fc27.na.' + id] === 'yes'; }
+  function isTouched(id) { return isNa(id) || state['fc27.touched.' + id] === 'yes'; }
+
+  function sectionOfKey(key) {
+    if (key === 'fc27.phone' || key === 'fc27.phoneBundle' || key === 'fc27.phonePlan') return 'phone';
+    if (key.indexOf('fc27.sub.') === 0) return 'subs';
+    if (key.indexOf('fc27.transit') === 0) return 'transit';
+    if (key === 'fc27.rent' || key === 'fc27.maint' || key.indexOf('fc27.util') === 0 || key === 'fc27.rentBand' || key === 'fc27.rentYouth') return 'rent';
+    if (key.indexOf('fc27.living.') === 0) return 'living';
+    return null;
+  }
+
+  /* 사용자가 금액을 수정했거나 '해당 없어요'를 누르면 '내 숫자로 입력 중' 모드로 전환하고,
+     해당 섹션을 손댄 항목으로 표시한다. */
+  function markCustom(sectionId) {
+    var changed = false;
+    if (state['fc27.mode'] !== 'custom') {
+      state['fc27.mode'] = 'custom';
+      safeSet('fc27.mode', 'custom');
+      changed = true;
+    }
+    if (sectionId && state['fc27.touched.' + sectionId] !== 'yes') {
+      state['fc27.touched.' + sectionId] = 'yes';
+      safeSet('fc27.touched.' + sectionId, 'yes');
+      changed = true;
+    }
+    if (changed) updateStarter();
+  }
+
+  function updateStarter() {
+    var n = 0;
+    SECTION_IDS.forEach(function (id) {
+      var touched = isTouched(id);
+      if (touched) n++;
+      var doneEl = $('done' + id.charAt(0).toUpperCase() + id.slice(1));
+      if (doneEl) doneEl.hidden = !touched;
+      var card = document.querySelector('section.card[data-sec="' + id + '"]');
+      if (card) {
+        var na = isNa(id);
+        card.classList.toggle('is-done', touched);
+        card.classList.toggle('is-na', na);
+        var note = $('naNote-' + id);
+        if (note) note.hidden = !na;
+        var cb = card.querySelector('input.na-check');
+        if (cb) cb.checked = na;
+      }
+    });
+    var custom = state['fc27.mode'] === 'custom';
+    var badge = $('starterBadge');
+    var badgeTxt = $('starterBadgeTxt');
+    if (badge) badge.classList.toggle('is-custom', custom);
+    if (badgeTxt) badgeTxt.textContent = custom ? ('내 숫자로 입력 중 · ' + n + '/5 항목') : '예시 숫자예요';
+    var hint = $('starterHint');
+    if (hint) {
+      hint.textContent = custom
+        ? '손댄 섹션은 ✓로 표시돼요. 남은 칸도 내 숫자로 채우면 결과가 더 정확해져요. 필요 없는 항목은 ‘해당 없어요’로 접어 두세요.'
+        : '지금 보이는 금액은 예시 숫자예요. 내 숫자로 바꾸거나 ‘내 금액으로 비우기’로 지운 뒤 다시 넣어 보세요.';
+    }
+    var eb = $('exampleBtn');
+    if (eb) eb.hidden = !custom;
   }
 
   /* 실행 체크리스트 행을 한 번만 만들어 두고, render()에서 금액·순서·체크 상태만 갱신 */
@@ -1444,7 +1712,9 @@
     var isKeep = plan === 'keep';
     var target = isKeep ? phone : (PHONE_PLANS[plan] || PHONE_PLANS['15to30gb']);
     var rawSave = phone - target - bundle;
+    var phoneNa = isNa('phone');
     var phoneSave = isKeep ? 0 : Math.max(0, rawSave);
+    if (phoneNa) phoneSave = 0;
     var phoneSaveY = phoneSave * 12;
     $('phoneSaveM').textContent = won(phoneSave);
     $('phoneSaveY').textContent = won(phoneSaveY);
@@ -1503,6 +1773,8 @@
     } else {
       $('extraNote').textContent = '추가한 구독 ' + extraCount + '개 · 월 ' + won(extraTotal);
     }
+    var subsNa = isNa('subs');
+    if (subsNa) subsSave = 0;
     var subsKeep = subsTotal - subsSave;
     $('etcEcho').textContent = won(state['fc27.sub.etcAmount']);
     $('etcNote').textContent = etcAmt <= 0
@@ -1528,6 +1800,8 @@
     var okRefund = flat > base ? flat : base;
     var applyFlat = countOk && flat > base;
     var refund = countOk ? okRefund : 0;
+    var transitNa = isNa('transit');
+    if (transitNa) refund = 0;
     $('transitSaveM').textContent = won(refund);
     $('transitSaveY').textContent = won(refund * 12);
     $('candBaseName').textContent = '기본형(정률) ' + ratePct + '%';
@@ -1557,6 +1831,8 @@
     var rentMonthly = Math.round(rentRefund / 12);
     $('rentSaveY').textContent = won(rentRefund);
     $('rentSaveM').textContent = won(rentMonthly);
+    var rentNa = isNa('rent');
+    if (rentNa) { rentRefund = 0; rentMonthly = 0; }
     var rateTxt = rRate + '%' + (youthApplied ? '(청년 우대)' : '');
     var calc;
     if (rRate === 0) {
@@ -1628,6 +1904,8 @@
         note.textContent = '-' + cut + '%면 월 ' + won(save) + ' · 연 ' + won(save * 12) + ' 절약';
       }
     });
+    var livingNa = isNa('living');
+    if (livingNa) livingSave = 0;
     var livingAfter = livingTotal - livingSave;
     var livingYear = livingSave * 12;
     $('livingSaveM').textContent = won(livingSave);
@@ -1646,7 +1924,7 @@
     var transitYear = refund * 12;
     var annual = phoneYear + subsYear + transitYear + rentRefund + livingYear;
     var monthly = phoneSave + subsSave + refund + rentMonthly + livingSave;
-    var curMonthly = phone + subsTotal + transit + housingTotal + livingTotal;
+    var curMonthly = (phoneNa ? 0 : phone) + (subsNa ? 0 : subsTotal) + (transitNa ? 0 : transit) + (rentNa ? 0 : housingTotal) + (livingNa ? 0 : livingTotal);
     var afterMonthly = curMonthly - monthly;
 
     $('annualSaving').textContent = fmt(annual);
@@ -1769,6 +2047,14 @@
     /* 모바일 고정 미니 요약바 */
     $('miniMonthly').textContent = won(monthly);
     $('miniAnnual').textContent = won(annual);
+
+    /* R2: 금액 칸 아래 한글 읽기 힌트 갱신 */
+    Object.keys(moneyHints).forEach(function (k) {
+      var hintEl = moneyHints[k];
+      var v = Number(state[k]) || 0;
+      hintEl.textContent = koreanWon(v);
+      hintEl.classList.toggle('is-zero', v <= 0);
+    });
   }
 
   /* ---------- hydrate (no writes) ---------- */
@@ -1821,6 +2107,192 @@
     var anyExtra = false;
     EXTRA_SUBS.forEach(function (it) { if (state[it.key] !== 'none') anyExtra = true; });
     setFold('extraToggle', 'extraPanel', anyExtra);
+  }
+
+  /* ---------- R2: 시작 바 · 해당 없어요 · 금액 힌트/퀵칩 ---------- */
+
+  function enhanceMoneyFields() {
+    MONEY_INPUTS.forEach(function (p) {
+      var el = $(p[0]);
+      if (!el) return;
+      var field = el.closest ? el.closest('.field') : null;
+      if (!field || !field.parentNode) return;
+      var col = document.createElement('div');
+      col.className = 'money-col' + (field.classList.contains('etc-amt-field') ? ' is-etc' : '');
+      field.parentNode.insertBefore(col, field);
+      col.appendChild(field);
+      var hint = document.createElement('span');
+      hint.className = 'money-hint is-zero';
+      hint.id = 'hint-' + p[0];
+      hint.textContent = '0원';
+      col.appendChild(hint);
+      moneyHints[p[1]] = hint;
+      el.setAttribute('aria-describedby', hint.id);
+      if (!el.placeholder) el.placeholder = '0';
+    });
+  }
+
+  function buildQuickBar() {
+    quickBar = $('quickBar');
+    if (!quickBar) return;
+    MONEY_INPUTS.forEach(function (p) {
+      var el = $(p[0]);
+      if (el) quickByEl[p[0]] = { el: el, key: p[1], id: p[0], sec: sectionOfKey(p[1]) };
+    });
+    Array.prototype.forEach.call(quickBar.querySelectorAll('button.qchip'), function (b) {
+      /* mousedown preventDefault: 칩을 눌러도 입력 칸 포커스가 풀리지 않게 한다. */
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { onQuickChip(b); });
+    });
+    document.addEventListener('focusin', function (e) {
+      var t = e.target;
+      if (t && t.id && quickByEl[t.id]) {
+        quickPair = quickByEl[t.id];
+        positionQuickBar();
+      }
+    });
+    document.addEventListener('focusout', function (e) {
+      if (quickPair && e.target === quickPair.el) {
+        quickPair = null;
+        quickBar.hidden = true;
+      }
+    });
+    window.addEventListener('scroll', positionQuickBar, { passive: true });
+    window.addEventListener('resize', positionQuickBar);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', positionQuickBar);
+      window.visualViewport.addEventListener('scroll', positionQuickBar);
+    }
+  }
+
+  function positionQuickBar() {
+    if (!quickBar || !quickPair) return;
+    var field = quickPair.el.closest ? quickPair.el.closest('.money-col') : null;
+    if (!field && quickPair.el.closest) field = quickPair.el.closest('.field');
+    if (!field) field = quickPair.el;
+    var r = field.getBoundingClientRect();
+    var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    if (r.bottom < 0 || r.top > vh) { quickBar.hidden = true; return; }
+    quickBar.hidden = false;
+    var barW = quickBar.offsetWidth;
+    var barH = quickBar.offsetHeight;
+    var left = Math.min(Math.max(8, r.right - barW), Math.max(8, vw - barW - 8));
+    var top = r.bottom + 6;
+    if (top + barH > vh - 8) top = Math.max(8, r.top - barH - 6);
+    quickBar.style.left = Math.round(left) + 'px';
+    quickBar.style.top = Math.round(top) + 'px';
+  }
+
+  function onQuickChip(btn) {
+    if (!quickPair) return;
+    var pair = quickPair;
+    var el = pair.el;
+    var key = pair.key;
+    var cur = Number(state[key]) || 0;
+    if (btn.hasAttribute('data-clear')) {
+      state[key] = 0;
+      safeSet(key, '0');
+      el.value = '';
+    } else {
+      var add = parseInt(btn.getAttribute('data-add'), 10) || 0;
+      var next = Math.min(9999999, cur + add);
+      state[key] = next;
+      safeSet(key, String(next));
+      el.value = fmt(next);
+    }
+    if (key === 'fc27.sub.etcAmount' && state[key] <= 0 && state['fc27.sub.etc'] !== 'keep') {
+      state['fc27.sub.etc'] = 'keep';
+      safeSet('fc27.sub.etc', 'keep');
+    }
+    markCustom(pair.sec);
+    render();
+    positionQuickBar();
+    try { el.focus(); } catch (e) {}
+    try { if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+  }
+
+  function clearMoneyInputs() {
+    if (!undoSnap) undoSnap = JSON.parse(JSON.stringify(state));
+    CLEAR_MONEY.forEach(function (p) {
+      state[p[1]] = 0;
+      safeSet(p[1], '0');
+    });
+    document.querySelectorAll('input.sr-check[data-key]').forEach(function (cb) {
+      var key = cb.dataset.key;
+      state[key] = 'keep';
+      safeSet(key, 'keep');
+      cb.checked = false;
+      syncSubRow(cb);
+    });
+    state['fc27.sub.etc'] = 'keep';
+    safeSet('fc27.sub.etc', 'keep');
+    SECTION_IDS.forEach(function (id) {
+      state['fc27.touched.' + id] = 'no';
+      safeSet('fc27.touched.' + id, 'no');
+    });
+    state['fc27.mode'] = 'custom';
+    safeSet('fc27.mode', 'custom');
+    hydrateAll();
+    CLEAR_MONEY.forEach(function (p) { var el = $(p[0]); if (el) el.value = ''; });
+    render();
+    updateStarter();
+    positionQuickBar();
+    showActionToast('금액을 비웠어요', '되돌리기', undoClear, 5000);
+  }
+
+  function undoClear() {
+    if (!undoSnap) return;
+    var snap = undoSnap;
+    undoSnap = null;
+    state = JSON.parse(JSON.stringify(snap));
+    Object.keys(DEFAULTS).forEach(function (k) { safeSet(k, String(state[k])); });
+    hydrateAll();
+    render();
+    updateStarter();
+    positionQuickBar();
+    showToast('직전 숫자로 되돌렸어요');
+  }
+
+  function resetAll(keepTheme) {
+    var savedTheme = state['fc27.theme'];
+    Object.keys(DEFAULTS).forEach(function (k) {
+      if (keepTheme && k === 'fc27.theme') return;
+      safeRemove(k);
+      state[k] = DEFAULTS[k];
+    });
+    if (keepTheme) state['fc27.theme'] = savedTheme;
+    if (window.history && history.replaceState && window.location.search) {
+      try { history.replaceState(null, '', window.location.href.split('#')[0].split('?')[0] + window.location.hash); } catch (e) {}
+    }
+    undoSnap = null;
+    hideToast();
+    if (quickPair && quickBar) { quickBar.hidden = true; quickPair = null; }
+    applyTheme();
+    hydrateAll();
+    render();
+    updateStarter();
+  }
+
+  /* 이전 버전(R1)에서 이미 값을 바꿔 둔 방문자는 '내 숫자로 입력 중'으로 이어 준다. */
+  function inferLegacyMode() {
+    if (safeGet('fc27.mode') !== null) return;
+    var differs = false;
+    SECTION_IDS.forEach(function (id) {
+      var secDiff = false;
+      SECTION_KEYS[id].forEach(function (k) {
+        if (String(state[k]) !== String(DEFAULTS[k])) secDiff = true;
+      });
+      if (secDiff) {
+        state['fc27.touched.' + id] = 'yes';
+        safeSet('fc27.touched.' + id, 'yes');
+        differs = true;
+      }
+    });
+    if (differs) {
+      state['fc27.mode'] = 'custom';
+      safeSet('fc27.mode', 'custom');
+    }
   }
 
   /* ---------- URL 공유 · 결과 복사 · 테마 · 미니바 ---------- */
@@ -1892,13 +2364,46 @@
   }
 
   var toastTimer = null;
+  var toastActionFn = null;
+  function hideToast() {
+    var t = $('toast');
+    if (t) t.classList.remove('show');
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    var act = $('toastAct');
+    if (act) act.hidden = true;
+    toastActionFn = null;
+  }
   function showToast(msg) {
     var t = $('toast');
     if (!t) return;
-    t.textContent = msg;
+    hideToast();
+    undoSnap = null;
+    $('toastMsg').textContent = msg;
     t.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function () {
+      t.classList.remove('show');
+      var a = $('toastAct');
+      if (a) a.hidden = true;
+      toastTimer = null;
+    }, 2400);
+  }
+  function showActionToast(msg, label, fn, ms) {
+    var t = $('toast');
+    if (!t) return;
+    hideToast();
+    $('toastMsg').textContent = msg;
+    var act = $('toastAct');
+    if (act) { act.textContent = label; act.hidden = false; }
+    toastActionFn = fn;
+    t.classList.add('show');
+    toastTimer = setTimeout(function () {
+      t.classList.remove('show');
+      var a = $('toastAct');
+      if (a) a.hidden = true;
+      toastActionFn = null;
+      undoSnap = null;
+      toastTimer = null;
+    }, ms || 5000);
   }
 
   function legacyCopy(text) {
@@ -1980,6 +2485,7 @@
       }
       state[key] = num;
       safeSet(key, String(num));
+      markCustom(sectionOfKey(key));
       if (key === 'fc27.sub.etcAmount' && num === 0 && state['fc27.sub.etc'] !== 'keep') {
         state['fc27.sub.etc'] = 'keep';
         safeSet('fc27.sub.etc', 'keep');
@@ -2000,6 +2506,7 @@
     function select(b) {
       state[key] = b.dataset.value;
       safeSet(key, b.dataset.value);
+      markCustom(sectionOfKey(key));
       syncSegs();
       render();
       b.focus();
@@ -2029,6 +2536,7 @@
       if (nameEl.value !== v) nameEl.value = v;
       state['fc27.sub.etcName'] = v;
       safeSet('fc27.sub.etcName', v);
+      markCustom('subs');
     });
 
     document.querySelectorAll('input.sr-check[data-key]').forEach(function (cb) {
@@ -2038,6 +2546,7 @@
         state[key] = cb.checked ? 'cut' : 'keep';
         safeSet(key, state[key]);
         syncSubRow(cb);
+        markCustom('subs');
         render();
       });
     });
@@ -2047,13 +2556,40 @@
     $('in-rent-youth').addEventListener('change', function () {
       state['fc27.rentYouth'] = this.checked ? 'yes' : 'no';
       safeSet('fc27.rentYouth', state['fc27.rentYouth']);
+      markCustom('rent');
       render();
     });
 
     $('in-transit-count').addEventListener('change', function () {
       state['fc27.transit15'] = this.checked ? 'yes' : 'no';
       safeSet('fc27.transit15', state['fc27.transit15']);
+      markCustom('transit');
       render();
+    });
+
+    /* R2: 섹션 '해당 없어요' 토글 */
+    document.querySelectorAll('input.na-check').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var id = cb.dataset.na;
+        var key = 'fc27.na.' + id;
+        state[key] = cb.checked ? 'yes' : 'no';
+        safeSet(key, state[key]);
+        markCustom(null);
+        updateStarter();
+        render();
+      });
+    });
+
+    /* R2: 시작 바 버튼 · 토스트 되돌리기 */
+    $('clearMoneyBtn').addEventListener('click', function () { clearMoneyInputs(); });
+    $('exampleBtn').addEventListener('click', function () {
+      resetAll(true);
+      showToast('기본 예시 숫자로 되돌렸어요');
+    });
+    $('toastAct').addEventListener('click', function () {
+      var fn = toastActionFn;
+      hideToast();
+      if (fn) fn();
     });
 
     $('themeBtn').addEventListener('click', function () {
@@ -2095,27 +2631,24 @@
     });
 
     $('resetBtn').addEventListener('click', function () {
-      Object.keys(DEFAULTS).forEach(function (k) {
-        safeRemove(k);
-        state[k] = DEFAULTS[k];
-      });
-      if (window.history && history.replaceState && window.location.search) {
-        try { history.replaceState(null, '', window.location.href.split('#')[0].split('?')[0] + window.location.hash); } catch (e) {}
-      }
-      applyTheme();
-      hydrateAll();
-      render();
+      resetAll(false);
       showToast('기본값으로 되돌렸어요');
     });
   }
 
   loadState();
-  if (applyQuery()) persistAll();
+  var fromQuery = applyQuery();
+  if (fromQuery) persistAll();
+  inferLegacyMode();
+  if (fromQuery) { state['fc27.mode'] = 'custom'; safeSet('fc27.mode', 'custom'); }
   applyTheme();
+  enhanceMoneyFields();
   hydrateAll();
   buildCheckRows();
   render();
   bindAll();
+  buildQuickBar();
+  updateStarter();
   updateMiniBar();
 })();
 </script>
