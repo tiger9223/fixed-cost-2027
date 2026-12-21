@@ -1,0 +1,6 @@
+# ads.txt — Google AdSense 게재 승인 후 아래 게시자 ID를 실제 값으로 바꿔 주세요.
+# 형식: <광고 사업자 도메인>, <게시자 ID>, <판매 관계>, <인증 기관 ID>
+# 예:   google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+# (f08c47fec0942fa0 은 Google의 고정 인증 기관 ID이며, pub- 뒤 16자리만 내 AdSense 게시자 ID로 바꾸면 됩니다.)
+# ads.txt는 사이트 루트(https://tiger9223.github.io/fixed-cost-2027/ads.txt)에 게시됩니다.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
