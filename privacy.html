@@ -117,7 +117,7 @@
   a { color: inherit; }
   a:hover { text-decoration: underline; }
   code { padding: 1px 5px; border-radius: 6px; background: var(--fill); font-size: 12.5px; }
-  .foot { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .foot { margin-top: 16px; display: flex; flex-direction: column; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
   .foot p { margin: 0; color: var(--quiet); font-size: 12px; text-align: center; }
   .foot a { font-size: 13px; font-weight: 600; color: var(--text); }
   @media (min-width: 860px) {
@@ -162,6 +162,7 @@
       <li>모든 계산은 이용자의 브라우저 안에서만 실행됩니다.</li>
       <li>계산 결과는 입력값과 대표 시세·제도를 바탕으로 한 참고용 추정치이며, 법률·세무·투자 자문이 아닙니다.</li>
       <li>요금·제도는 변경될 수 있으므로 전환·해지·신청 전에는 각 기관의 최신 공식 안내를 확인하세요.</li>
+      <li>요금 기준일은 2026년 12월이고, 출처는 통신사·OTT 공식 요금제 페이지입니다. 만든 사람·문의처는 <a href="https://github.com/tiger9223/fixed-cost-2027/issues">GitHub 저장소 이슈</a>입니다.</li>
     </ul>
 
     <h2 id="privacy">2. 개인정보처리방침</h2>
@@ -235,6 +236,7 @@
 
   <footer class="foot">
     <p>© 고정비 누수 진단기 · 입력한 값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+    <p>요금 기준일: 2026-12 · 출처: 통신사·OTT 공식 요금제 페이지 · 만든 사람: tiger9223(GitHub) · 문의: <a href="https://github.com/tiger9223/fixed-cost-2027/issues">GitHub 저장소 이슈</a></p>
     <a href="index.html">계산기로 돌아가기</a>
   </footer>
 </main>
