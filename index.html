@@ -782,6 +782,20 @@
   .act:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .act .glyph { width: 17px; height: 17px; flex: 0 0 auto; }
   .share-note { margin: 0 4px; font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+  /* v25: 공유 버튼 바로 옆/아래 반복 고지 */
+  .share-warn { flex: 0 1 auto; margin: 0 2px; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  /* v25: 헤드라인 바로 아래 '내 숫자로 시작하기' CTA */
+  .start-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 12px; }
+  .start-btn {
+    flex: 1 1 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 52px; padding: 0 20px; border: 0; border-radius: 999px;
+    background: var(--key); color: var(--on-key); font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+    transition: transform .12s ease-out;
+  }
+  .start-btn .glyph { width: 18px; height: 18px; flex: 0 0 auto; }
+  .start-btn:active { transform: scale(.97); }
+  .start-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   .share-banner {
     grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
     padding: 11px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
@@ -883,6 +897,8 @@
     .basis-grid { grid-template-columns: 1fr 1fr; }
     .guide h2 { font-size: 19px; }
     .actions { justify-content: flex-start; }
+    .start-cta { margin-top: 14px; gap: 4px 14px; }
+    .start-btn { flex: 0 0 auto; min-width: 280px; padding: 0 32px; }
     .mini-bar { display: none; }
     .toast { bottom: 28px; }
   }
@@ -974,11 +990,20 @@
     </div>
   </section>
 
+  <!-- v25: 헤드라인(예시 결과) 바로 아래 입력 시작 CTA. 누르면 입력 섹션 첫 항목으로 스크롤·포커스 -->
+  <div class="start-cta">
+    <button id="startInputBtn" class="start-btn" type="button">
+      <span>내 숫자로 시작하기</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </button>
+  </div>
+
   <div class="actions" role="group" aria-label="진단 결과 공유">
     <button id="shareResult" class="act act-primary" type="button" aria-label="결과 공유하기">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
       <span>결과 공유하기</span>
     </button>
+    <span class="share-warn" id="shareWarn">※ 공유 링크에는 입력한 금액이 포함됩니다</span>
   </div>
   <p class="share-note" id="shareNote">링크에는 입력한 금액이 포함돼요</p>
 
@@ -1594,6 +1619,7 @@
       <strong>참고용 시뮬레이션 안내</strong>
       <p>이 페이지의 계산 결과는 입력값과 대표 시세를 바탕으로 한 참고용 추정치입니다. 통신사·카드사·정부 제도 변경과 개인별 조건에 따라 실제 금액이 달라질 수 있으며, 법률·세무·투자 자문이 아닙니다. 전환·해지·신청 전에는 각 기관의 최신 공식 안내를 확인하세요. 입력한 값은 서버로 전송되지 않고 현재 브라우저에만 저장됩니다.</p>
     </div>
+    <!-- 기준일 갱신 시 체크: 이 '기준 확인일'·'요금 기준일'과 아래 푸터의 '요금 기준일', privacy.html의 요금 기준일을 함께 바꿔 주세요. (2026-12-25 확인: 모두 2026년 12월 기준으로 일치) -->
     <p class="guide-foot">기준 확인일 2026년 12월 22일 · 요금 기준일: 2026-12 · 출처: 통신사·OTT 공식 요금제 페이지 · 2027년 세법 개정 반영(월세 세액공제 한도 1,400만 원·청년 17%) · 요금과 제도는 변경될 수 있습니다.</p>
   </section>
 
@@ -1604,6 +1630,7 @@
 
   <footer class="foot">
     <p class="cap">입력한 값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. © 고정비 누수 진단기</p>
+    <!-- 요금 기준일을 바꿀 때는 위 가이드 하단의 '기준 확인일'·'요금 기준일'과 privacy.html도 함께 바꿔 주세요. -->
     <p class="cap foot-meta">요금 기준일: 2026-12 · 출처: 통신사·OTT 공식 요금제 페이지 · 만든 사람: tiger9223(GitHub)</p>
     <div class="foot-links">
       <a class="foot-link" href="https://github.com/tiger9223/fixed-cost-2027/issues">문의: GitHub 저장소 이슈</a>
@@ -3164,6 +3191,42 @@
     try { if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
   }
 
+  /* v25: '내 숫자로 시작하기' CTA — 입력 섹션의 첫 금액 칸을 찾아 스크롤·포커스한다.
+     '해당 없어요'로 접힌 섹션과 접이식 패널(hidden) 안의 칸은 건너뛴다. */
+  function firstMoneyField() {
+    var fields = document.querySelectorAll('.sections .card .sec-body input[inputmode="numeric"]');
+    for (var i = 0; i < fields.length; i++) {
+      var el = fields[i];
+      if (el.disabled || el.readOnly) continue;
+      if (el.closest('[hidden]')) continue;
+      var card = el.closest('.card');
+      if (card && (card.classList.contains('is-na') || card.hidden)) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return el;
+    }
+    return null;
+  }
+
+  function startWithMine() {
+    var el = firstMoneyField();
+    if (!el) {
+      var cb = $('clearMoneyBtn');
+      if (cb && !cb.hidden) { try { cb.focus({ preventScroll: true }); } catch (e) {} cb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      return;
+    }
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+    /* 기존 금액을 전체 선택해 바로 덮어쓸 수 있게 한다. */
+    try { if (el.setSelectionRange && el.value) el.setSelectionRange(0, el.value.length); } catch (e) {}
+    try {
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    } catch (e) {
+      el.scrollIntoView();
+    }
+    updateMiniBar();
+    positionQuickBar();
+  }
+
   function clearMoneyInputs() {
     if (!undoSnap) undoSnap = JSON.parse(JSON.stringify(state));
     CLEAR_MONEY.forEach(function (p) {
@@ -3689,6 +3752,8 @@
     });
 
     /* R2: 시작 바 버튼 · 토스트 되돌리기 */
+    /* v25: 헤드라인 아래 '내 숫자로 시작하기' CTA */
+    $('startInputBtn').addEventListener('click', startWithMine);
     $('clearMoneyBtn').addEventListener('click', function () { clearMoneyInputs(); });
     $('exampleBtn').addEventListener('click', function () {
       /* R3b: '예시 다시 채우기'도 5초 스냅샷 되돌리기 토스트를 붙인다. */
