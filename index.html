@@ -120,6 +120,14 @@
             "@type": "Answer",
             "text": "통신비는 약정 만료일과 위약금, 결합할인 조건을 먼저 확인하세요. 구독은 결제일 전에 해지 여부를 정하고, 대중교통은 모두의카드(K-패스) 카드 등록과 월 15회 이용 조건을 확인하세요. 월세 세액공제는 전입신고와 계약서 주소 일치, 지급 증빙을 챙기고 총급여 구간과 청년 여부(일반 15%·청년 17%)를 확인하는 것이 좋습니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "'이미 받고 있어요'는 언제 고르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월세 세액공제나 K-패스 환급처럼 이미 받고 있는 혜택은 ③ 교통비·④ 월세·관리비 섹션의 '이미 받고 있어요'를 켜세요. 환급액은 실제 금액 그대로 보여 주지만, 새로 줄어드는 절약액 합계(연간 절약 가능액·항목별 기여도·실행 체크리스트)에서는 뺍니다. 해당 항목 자체가 없다면 섹션 오른쪽 위의 '해당 없어요'를 고르세요. 섹션이 접히고 지출·절약 모두 0원으로 계산됩니다."
+          }
         }
       ]
     }
@@ -796,6 +804,8 @@
   .start-btn .glyph { width: 18px; height: 18px; flex: 0 0 auto; }
   .start-btn:active { transform: scale(.97); }
   .start-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  /* v26: CTA 바로 아래 로컬 처리 신뢰 문구 */
+  .start-trust { flex: 1 1 100%; margin: 0 2px; font-size: 12px; line-height: 1.45; color: var(--quiet); }
   .share-banner {
     grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
     padding: 11px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
@@ -899,6 +909,7 @@
     .actions { justify-content: flex-start; }
     .start-cta { margin-top: 14px; gap: 4px 14px; }
     .start-btn { flex: 0 0 auto; min-width: 280px; padding: 0 32px; }
+    .start-trust { flex: 1 1 auto; margin: 0; }
     .mini-bar { display: none; }
     .toast { bottom: 28px; }
   }
@@ -996,6 +1007,7 @@
       <span>내 숫자로 시작하기</span>
       <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
     </button>
+    <p class="start-trust" id="startTrust">100% 브라우저 로컬 처리 · 입력 금액은 서버에 저장·전송되지 않습니다</p>
   </div>
 
   <div class="actions" role="group" aria-label="진단 결과 공유">
@@ -1320,6 +1332,11 @@
         <input id="in-transit-count" type="checkbox" checked>
         <span class="track" aria-hidden="true"></span>
       </label>
+      <label class="toggle" for="in-transit-already">
+        <span class="toggle-txt">이미 받고 있어요<span class="toggle-sub">K-패스 환급을 이미 받고 있다면 켜세요 · 새 절약액 합계에서 빼요</span></span>
+        <input class="already-check" id="in-transit-already" type="checkbox" data-already="transit">
+        <span class="track" aria-hidden="true"></span>
+      </label>
       <div class="result">
         <div class="stat2">
           <div class="stat"><div class="k">월 환급</div><div class="v" id="transitSaveM">30,000원</div></div>
@@ -1336,6 +1353,7 @@
           </div>
         </div>
         <p class="cap" id="transitNote" style="margin-top:8px">월 15회 이상 이용 기준으로 계산했어요.</p>
+        <p class="cap" id="transitAlreadyNote" hidden></p>
       </div>
       <p class="cap">월 15회 이상 이용 기준 · 일반형은 1회 3,000원 미만 통행 기준이에요. 광역버스·GTX 등 1회 3,000원 이상 수단까지 포함하는 플러스형(기준금액: 일반 지방권 청년 8만 5천 원·일반 9만 5천 원, 수도권 청년 9만 원·일반 10만 원)은 이 계산기에 반영하지 않았어요. K-패스 앱에서 실제 환급액을 확인하세요.</p>
       </div>
@@ -1427,6 +1445,11 @@
       </label>
       <p class="toggle-note" id="youthNote">총급여 5,500만 원 이하 구간은 청년 여부와 관계없이 17%가 적용돼요.</p>
       <p class="cap" id="youthMilitaryNote" style="margin-top:6px">청년 나이는 만 15~34세 기준이에요. 군 복무 기간(최대 6년)은 나이 계산에서 제외될 수 있어요 (시행령 확정 전).</p>
+      <label class="toggle" for="in-rent-already">
+        <span class="toggle-txt">이미 받고 있어요<span class="toggle-sub">월세 세액공제를 이미 받고 있다면 켜세요 · 새 절약액 합계에서 빼요</span></span>
+        <input class="already-check" id="in-rent-already" type="checkbox" data-already="rent">
+        <span class="track" aria-hidden="true"></span>
+      </label>
       <div class="result">
         <div class="stat2">
           <div class="stat"><div class="k">연 환급 예상</div><div class="v" id="rentSaveY">1,428,000원</div></div>
@@ -1440,6 +1463,7 @@
           <div class="rf after"><span>세액공제 반영 후 월 체감 주거비</span><strong id="housingAfter">661,000원</strong></div>
         </div>
         <p class="cap" id="housingBreak">월세 700,000원 + 관리비 80,000원</p>
+        <p class="cap" id="rentAlreadyNote" hidden></p>
       </div>
       <p class="cap">2027년 1월 1일 이후 지급하는 월세분부터 한도 연 1,400만 원·청년 17%(2027~2029 한시)가 적용돼요. 2027년에 낸 월세는 2028년 초 연말정산에 반영되고, 올해(2026년)에 낸 월세는 기존 기준(한도 연 1,000만 원)이 적용돼요. 청년 나이는 만 15~34세 기준이며, 군 복무 기간(최대 6년)은 나이 계산에서 제외될 수 있어요 (시행령 확정 전). 무주택 세대주·전입신고·국민주택규모(또는 기준시가 4억 원 이하) 요건을 갖췄을 때이며, 실제 환급액은 결정세액에 따라 달라져요.</p>
       </div>
@@ -1613,6 +1637,10 @@
           <summary>2027년 절약을 시작할 때 먼저 확인할 것은 무엇인가요?</summary>
           <div class="faq-a">통신비는 약정 만료일과 위약금, 결합할인 조건을 먼저 확인하세요. 구독은 결제일 전에 해지 여부를 정하고, 대중교통은 모두의카드(K-패스) 카드 등록과 월 15회 이용 조건을 확인하세요. 월세 세액공제는 전입신고와 계약서 주소 일치, 지급 증빙을 챙기고 총급여 구간과 청년 여부(일반 15%·청년 17%)를 확인하는 것이 좋습니다.</div>
         </details>
+        <details class="faq">
+          <summary>&#x27;이미 받고 있어요&#x27;는 언제 고르나요?</summary>
+          <div class="faq-a">월세 세액공제나 K-패스 환급처럼 이미 받고 있는 혜택은 ③ 교통비·④ 월세·관리비 섹션의 &#x27;이미 받고 있어요&#x27;를 켜세요. 환급액은 실제 금액 그대로 보여 주지만, 새로 줄어드는 절약액 합계(연간 절약 가능액·항목별 기여도·실행 체크리스트)에서는 뺍니다. 해당 항목 자체가 없다면 섹션 오른쪽 위의 &#x27;해당 없어요&#x27;를 고르세요. 섹션이 접히고 지출·절약 모두 0원으로 계산됩니다.</div>
+        </details>
     </div>
 
     <div class="notice" role="note">
@@ -1709,6 +1737,8 @@
     'fc27.na.transit': 'no',
     'fc27.na.rent': 'no',
     'fc27.na.living': 'no',
+    'fc27.already.transit': 'no',
+    'fc27.already.rent': 'no',
     'fc27.touched.phone': 'no',
     'fc27.touched.subs': 'no',
     'fc27.touched.transit': 'no',
@@ -1750,6 +1780,8 @@
     'fc27.na.transit': ['no', 'yes'],
     'fc27.na.rent': ['no', 'yes'],
     'fc27.na.living': ['no', 'yes'],
+    'fc27.already.transit': ['no', 'yes'],
+    'fc27.already.rent': ['no', 'yes'],
     'fc27.touched.phone': ['no', 'yes'],
     'fc27.touched.subs': ['no', 'yes'],
     'fc27.touched.transit': ['no', 'yes'],
@@ -1795,9 +1827,9 @@
     ['nf', 'fc27.sub.netflix'], ['yt', 'fc27.sub.youtube'], ['cp', 'fc27.sub.coupang'], ['mu', 'fc27.sub.music'],
     ['en', 'fc27.sub.etcName'], ['ea', 'fc27.sub.etcAmount'], ['et', 'fc27.sub.etc'],
     ['tv', 'fc27.sub.tving'], ['dz', 'fc27.sub.disney'], ['wv', 'fc27.sub.wave'], ['wa', 'fc27.sub.watcha'], ['np', 'fc27.sub.naverplus'],
-    ['tr', 'fc27.transit'], ['rg', 'fc27.transitRegion'], ['ty', 'fc27.transitType'], ['t15', 'fc27.transit15'],
+    ['tr', 'fc27.transit'], ['rg', 'fc27.transitRegion'], ['ty', 'fc27.transitType'], ['t15', 'fc27.transit15'], ['at', 'fc27.already.transit'],
     ['rn', 'fc27.rent'], ['mt', 'fc27.maint'], ['ue', 'fc27.util.elec'], ['ug', 'fc27.util.gas'], ['uw', 'fc27.util.water'], ['un', 'fc27.util.net'], ['um', 'fc27.utilMode'],
-    ['rb', 'fc27.rentBand'], ['ry', 'fc27.rentYouth'],
+    ['rb', 'fc27.rentBand'], ['ry', 'fc27.rentYouth'], ['ar', 'fc27.already.rent'],
     ['lf', 'fc27.living.food'], ['lq', 'fc27.living.eatout'], ['ls', 'fc27.living.shop'], ['lfc', 'fc27.living.foodCut'], ['lqc', 'fc27.living.eatoutCut'], ['lsc', 'fc27.living.shopCut']
   ];
   var AREA_NAMES = ['① 통신비', '② OTT·멤버십 구독', '③ 교통비', '④ 월세 세액공제', '⑤ 변동 생활비'];
@@ -1905,7 +1937,9 @@
   }
 
   function isNa(id) { return state['fc27.na.' + id] === 'yes'; }
-  function isTouched(id) { return isNa(id) || state['fc27.touched.' + id] === 'yes'; }
+  /* v26: '이미 받고 있어요' — 혜택을 이미 받고 있어 새 절약액 합계에서 빼는 상태 */
+  function isAlready(id) { return state['fc27.already.' + id] === 'yes'; }
+  function isTouched(id) { return isNa(id) || isAlready(id) || state['fc27.touched.' + id] === 'yes'; }
 
   function sectionOfKey(key) {
     if (key === 'fc27.phone' || key === 'fc27.phoneBundle' || key === 'fc27.phonePlan') return 'phone';
@@ -1943,12 +1977,16 @@
       var card = document.querySelector('section.card[data-sec="' + id + '"]');
       if (card) {
         var na = isNa(id);
+        var al = isAlready(id);
         card.classList.toggle('is-done', touched);
         card.classList.toggle('is-na', na);
+        card.classList.toggle('is-already', al);
         var note = $('naNote-' + id);
         if (note) note.hidden = !na;
         var cb = card.querySelector('input.na-check');
         if (cb) cb.checked = na;
+        var alCb = card.querySelector('input.already-check');
+        if (alCb) alCb.checked = al;
         if (id === 'phone') {
           var pf = $('penaltyFold');
           if (pf) pf.hidden = na;
@@ -2720,9 +2758,20 @@
     var applyFlat = countOk && flat > base;
     var refund = countOk ? okRefund : 0;
     var transitNa = isNa('transit');
+    var transitAlready = isAlready('transit');
     if (transitNa) refund = 0;
+    /* v26: '이미 받고 있어요'면 실제 환급액은 그대로 표시하고 새 절약액 합계에서만 뺀다. */
+    var transitSave = transitAlready ? 0 : refund;
     $('transitSaveM').textContent = won(refund);
     $('transitSaveY').textContent = won(refund * 12);
+    var transitAlNote = $('transitAlreadyNote');
+    if (transitAlNote) {
+      transitAlNote.hidden = !transitAlready;
+      transitAlNote.textContent = !transitAlready ? ''
+        : refund > 0
+          ? '‘이미 받고 있어요’로 표시했어요 — K-패스 환급 월 ' + won(refund) + ' · 연 ' + won(refund * 12) + '은 새 절약액 합계에서 뺐어요.'
+          : '‘이미 받고 있어요’로 표시했어요 — 새 절약액 합계에 넣지 않아요.';
+    }
     $('candBaseName').textContent = '기본형(정률) ' + ratePct + '%';
     $('candBaseAmt').textContent = won(base);
     $('candFlatName').textContent = '일반형 ' + man(thr) + ' 초과분';
@@ -2746,12 +2795,23 @@
     var youthApplied = band === 'le8000' && isYouth;
     var annualRent = rent * 12;
     var eligible = Math.min(annualRent, RENT_CAP);
-    var rentRefund = Math.round(eligible * rRate / 100);
-    var rentMonthly = Math.round(rentRefund / 12);
-    $('rentSaveY').textContent = won(rentRefund);
-    $('rentSaveM').textContent = won(rentMonthly);
+    var rentRefundFull = Math.round(eligible * rRate / 100);
+    var rentMonthlyFull = Math.round(rentRefundFull / 12);
+    $('rentSaveY').textContent = won(rentRefundFull);
+    $('rentSaveM').textContent = won(rentMonthlyFull);
     var rentNa = isNa('rent');
-    if (rentNa) { rentRefund = 0; rentMonthly = 0; }
+    var rentAlready = isAlready('rent');
+    /* v26: '이미 받고 있어요'면 환급 예상은 그대로 보여 주고 새 절약액 합계에서만 뺀다. */
+    var rentRefund = (rentNa || rentAlready) ? 0 : rentRefundFull;
+    var rentMonthly = (rentNa || rentAlready) ? 0 : rentMonthlyFull;
+    var rentAlNote = $('rentAlreadyNote');
+    if (rentAlNote) {
+      rentAlNote.hidden = !rentAlready;
+      rentAlNote.textContent = !rentAlready ? ''
+        : rentRefundFull > 0
+          ? '‘이미 받고 있어요’로 표시했어요 — 월세 세액공제 환급 예상 연 ' + won(rentRefundFull) + '은 새 절약액 합계에서 뺐어요.'
+          : '‘이미 받고 있어요’로 표시했어요 — 새 절약액 합계에 넣지 않아요.';
+    }
     var rateTxt = rRate + '%' + (youthApplied ? '(청년 우대)' : '');
     var calc;
     if (rRate === 0) {
@@ -2782,7 +2842,9 @@
     var useUtilOnly = utilMode === 'replace' && utilTotal > 0;
     var housingExtra = useUtilOnly ? utilTotal : (maint + utilTotal);
     var housingTotal = rent + housingExtra;
-    var housingAfter = housingTotal - rentMonthly;
+    /* 세액공제 반영 후 체감 주거비는 '이미 받고 있어요'여도 실제 환급 예상액 기준으로 보여 준다. */
+    var housingCreditM = rentNa ? 0 : rentMonthlyFull;
+    var housingAfter = housingTotal - housingCreditM;
     $('housingTotal').textContent = won(housingTotal);
     $('housingAfter').textContent = won(housingAfter);
     if (useUtilOnly) {
@@ -2840,9 +2902,9 @@
     /* 합계 */
     var phoneYear = phoneSave * 12;
     var subsYear = subsSave * 12;
-    var transitYear = refund * 12;
+    var transitYear = transitSave * 12;
     var annual = phoneYear + subsYear + transitYear + rentRefund + livingYear;
-    var monthly = phoneSave + subsSave + refund + rentMonthly + livingSave;
+    var monthly = phoneSave + subsSave + transitSave + rentMonthly + livingSave;
     var curMonthly = (phoneNa ? 0 : phone) + (subsNa ? 0 : subsTotal) + (transitNa ? 0 : transit) + (rentNa ? 0 : housingTotal) + (livingNa ? 0 : livingTotal);
     var afterMonthly = curMonthly - monthly;
 
@@ -2852,7 +2914,7 @@
     $('afterMonthly').textContent = won(afterMonthly);
 
     /* 헤드라인 분리: 매달 바로 줄어드는 현금 절약 vs 연말정산 세액공제 환급 예상 */
-    var cashMonthly = phoneSave + subsSave + refund + livingSave;
+    var cashMonthly = phoneSave + subsSave + transitSave + livingSave;
     var cashAnnual = phoneYear + subsYear + transitYear + livingYear;
     var taxAnnual = rentRefund;
     var taxMonthly = rentMonthly;
@@ -2912,7 +2974,7 @@
       rent: { m: rentMonthly, y: rentRefund, action: '전입신고·계약서 주소 일치 확인하고, 월세 이체내역 등 지급 증빙을 챙겨 연말정산에 제출하기' },
       phone: { m: phoneSave, y: phoneYear, action: phoneAction },
       subs: { m: subsSave, y: subsYear, action: '결제일 전에 해지 여부를 정하고 해지 신청하기 — 해지 후보: ' + (cutSubNames.join(', ') || '해지 후보 구독') },
-      transit: { m: refund, y: transitYear, action: countOk ? '모두의카드(K-패스) 카드 등록하고 월 15회 이상 이용 조건 확인하기' : '모두의카드(K-패스) 카드 등록하고 이번 달 15회 이상 이용 채우기 (지금은 15회 미만으로 계산 중)' },
+      transit: { m: transitSave, y: transitYear, action: countOk ? '모두의카드(K-패스) 카드 등록하고 월 15회 이상 이용 조건 확인하기' : '모두의카드(K-패스) 카드 등록하고 이번 달 15회 이상 이용 채우기 (지금은 15회 미만으로 계산 중)' },
       living: { m: livingSave, y: livingYear, action: '변동 생활비 상한을 월 ' + won(livingAfter) + '으로 정하고 ' + (livingCutNames.join('·') || '생활비') + ' 지출 점검하기' }
     };
     var chkList = [];
@@ -2978,7 +3040,7 @@
       areas: [
         { name: AREA_NAMES[0], y: phoneYear, m: phoneSave },
         { name: AREA_NAMES[1], y: subsYear, m: subsSave },
-        { name: AREA_NAMES[2], y: transitYear, m: refund },
+        { name: AREA_NAMES[2], y: transitYear, m: transitSave },
         { name: AREA_NAMES[3], y: rentRefund, m: rentMonthly },
         { name: AREA_NAMES[4], y: livingYear, m: livingSave }
       ],
@@ -3059,6 +3121,8 @@
     syncSegs();
     $('in-rent-youth').checked = state['fc27.rentYouth'] === 'yes';
     $('in-transit-count').checked = state['fc27.transit15'] === 'yes';
+    if ($('in-rent-already')) $('in-rent-already').checked = isAlready('rent');
+    if ($('in-transit-already')) $('in-transit-already').checked = isAlready('transit');
     var anyUtil = false;
     UTIL_KEYS.forEach(function (k) { if (state[k] > 0) anyUtil = true; });
     setFold('utilToggle', 'utilPanel', anyUtil);
@@ -3745,7 +3809,29 @@
         var key = 'fc27.na.' + id;
         state[key] = cb.checked ? 'yes' : 'no';
         safeSet(key, state[key]);
+        /* v26: '이미 받고 있어요'와 '해당 없어요'는 서로 배타적 */
+        if (cb.checked) {
+          var alKey = 'fc27.already.' + id;
+          if (state[alKey] === 'yes') { state[alKey] = 'no'; safeSet(alKey, 'no'); }
+        }
         markCustom(null);
+        updateStarter();
+        render();
+      });
+    });
+
+    /* v26: '이미 받고 있어요' 토글(③ 교통비 · ④ 월세 세액공제) */
+    document.querySelectorAll('input.already-check').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var id = cb.dataset.already;
+        var key = 'fc27.already.' + id;
+        state[key] = cb.checked ? 'yes' : 'no';
+        safeSet(key, state[key]);
+        if (cb.checked) {
+          var naKey = 'fc27.na.' + id;
+          if (state[naKey] === 'yes') { state[naKey] = 'no'; safeSet(naKey, 'no'); }
+        }
+        markCustom(id);
         updateStarter();
         render();
       });
