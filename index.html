@@ -10,6 +10,16 @@
   /* 저장된 수동 테마(라이트/다크)를 첫 페인트 전에 적용해 깜빡임을 막습니다. */
   (function () { try { var t = localStorage.getItem('fc27.theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
 </script>
+<script>
+  /* 1월 시즌 배너(2027-01-20 00:00 KST 만료)와 카드 제목(2027-03-01 00:00 KST 중립 전환)을 첫 페인트 전에 판정합니다. */
+  (function () {
+    try {
+      var now = Date.now(), root = document.documentElement;
+      if (now >= Date.parse('2027-01-20T00:00:00+09:00')) root.classList.add('rent-season-off');
+      if (now >= Date.parse('2027-03-01T00:00:00+09:00')) root.classList.add('rent-title-neutral');
+    } catch (e) {}
+  })();
+</script>
 <title>2027 고정비·생활비 누수 진단기 | 통신비·OTT·교통·월세 절약 계산기</title>
 <meta name="description" content="통신비, OTT·멤버십 구독, 대중교통, 월세 세액공제, 식비·생활비를 한 번에 진단해 2027년 연간 절약 가능액을 계산해 보세요. 로그인 없이 무료로, 입력값은 내 브라우저에만 저장됩니다.">
 <meta name="robots" content="index,follow">
@@ -639,6 +649,55 @@
   .pen-empty { margin: 10px 0 0; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
   .pen-empty[hidden] { display: none; }
   .pen-fixed-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+  /* 1월 시즌: 월세 세액공제 한도 비교 카드 (2026년에 낸 월세 vs 2027년에 낸 월세) — 배너는 2027-01-20, 제목은 2027-03-01 KST 자동 전환 */
+  .rent-compare {
+    margin: 0 0 12px; padding: 13px; border-radius: 14px;
+    background: var(--fill); border: 1px solid var(--line); border-left: 4px solid var(--h-rent);
+  }
+  .rent-banner {
+    margin: 0 0 10px; padding: 9px 11px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 700; line-height: 1.55; color: var(--text);
+  }
+  .rent-banner[hidden] { display: none; }
+  .rent-season-off .rent-banner { display: none; }
+  .rent-compare-title { margin: 0 0 8px; font-size: 14.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; color: var(--text); }
+  .rent-compare-title .rt-neutral { display: none; }
+  .rent-title-neutral .rent-compare-title .rt-season { display: none; }
+  .rent-title-neutral .rent-compare-title .rt-neutral { display: inline; }
+  .rent-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; line-height: 1.5; }
+  .rent-table thead th {
+    padding: 7px 8px; text-align: left; vertical-align: bottom;
+    background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; line-height: 1.4;
+    border-bottom: 1px solid var(--line);
+  }
+  .rent-table thead th:first-child { width: 88px; border-radius: 8px 0 0 0; }
+  .rent-table thead th:last-child { border-radius: 0 8px 0 0; }
+  .rent-table tbody th, .rent-table tbody td {
+    padding: 8px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line);
+  }
+  .rent-table tbody tr:last-child th, .rent-table tbody tr:last-child td { border-bottom: 0; }
+  .rent-table tbody th { font-size: 12px; font-weight: 800; color: var(--text); }
+  .rent-table tbody td { font-size: 12.5px; color: var(--quiet); }
+  .rent-table tbody td:last-child { color: var(--text); font-weight: 700; }
+  .rent-compare-note, .rent-compare-ex { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+  .rent-compare-ex { font-weight: 700; color: var(--text); }
+  @media (max-width: 600px) {
+    .rent-table thead { display: none; }
+    .rent-table, .rent-table tbody, .rent-table tr, .rent-table th, .rent-table td { display: block; width: 100%; }
+    .rent-table tr { padding: 8px 0; border-top: 1px solid var(--line); }
+    .rent-table tr:first-child { padding-top: 2px; border-top: 0; }
+    .rent-table tbody th { padding: 0 0 5px; border: 0; font-size: 12.5px; }
+    .rent-table tbody td {
+      margin-top: 5px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--card); font-size: 12.5px;
+    }
+    .rent-table tbody td::before {
+      content: attr(data-col); display: block; margin-bottom: 2px;
+      font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--quiet);
+    }
+    .rent-table tbody tr:last-child th, .rent-table tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+  }
   .rent-flow { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
   .rf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--quiet); }
   .rf strong { font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; }
@@ -1375,6 +1434,40 @@
       </div>
       <p class="sec-na-note" id="naNote-rent" hidden>‘해당 없어요’로 접었어요. 계산에서 0원으로 처리되고, 다시 누르면 이전 입력값이 돌아와요.</p>
       <div class="sec-body">
+      <section class="rent-compare" id="rentCompare" aria-labelledby="rentCompareTitle">
+        <p class="rent-banner" id="rentSeasonBanner" data-expires="2027-01-20T00:00:00+09:00">연말정산 간소화 자료는 2027년 1월 15일 개통하고, 일괄동의 마감은 1월 19일입니다. 회사 제출 기한은 회사 안내를 확인하세요.</p>
+        <script>if (document.documentElement.classList.contains('rent-season-off')) document.getElementById('rentSeasonBanner').hidden = true;</script>
+        <h3 class="rent-compare-title" id="rentCompareTitle"><span class="rt-season">이번 연말정산과 내년, 월세 한도가 달라요</span><span class="rt-neutral">2026년 귀속 vs 2027년 이후 월세 세액공제 한도 비교</span></h3>
+        <table class="rent-table">
+          <caption class="sr-only">2026년에 낸 월세와 2027년에 낸 월세의 월세 세액공제 한도·공제율 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">2026년에 낸 월세 (이번 연말정산)</th>
+              <th scope="col">2027년에 낸 월세 (2028년 초 연말정산)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">공제 대상 한도</th>
+              <td data-col="2026년에 낸 월세 (이번 연말정산)">연 1,000만 원</td>
+              <td data-col="2027년에 낸 월세 (2028년 초 연말정산)">연 1,400만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">공제율</th>
+              <td data-col="2026년에 낸 월세 (이번 연말정산)">총급여 5,500만 원 이하 17% · 5,500만 원 초과~8,000만 원 이하 15%</td>
+              <td data-col="2027년에 낸 월세 (2028년 초 연말정산)">왼쪽과 같음 + 청년(만 15~34세) 17% 우대(2027~2029년 지급분 한시, 나이 기준 시행령 확정 전)</td>
+            </tr>
+            <tr>
+              <th scope="row">최대 공제액</th>
+              <td data-col="2026년에 낸 월세 (이번 연말정산)">170만 원(15% 구간은 150만 원)</td>
+              <td data-col="2027년에 낸 월세 (2028년 초 연말정산)">238만 원(15% 구간은 210만 원)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="rent-compare-note">아래 계산기의 연 환급 예상은 2027년 지급분(한도 1,400만 원) 기준입니다. 연 월세가 1,000만 원을 넘거나 청년 우대에 해당하면 이번 연말정산 금액과 달라질 수 있어요.</p>
+        <p class="rent-compare-ex">월세 100만 원·공제율 17%라면 이번 연말정산은 170만 원, 2027년 지급분은 204만 원으로 34만 원 차이예요.</p>
+      </section>
       <div class="row">
         <label for="in-rent">순수 월세</label>
         <div class="field">
@@ -1457,7 +1550,6 @@
         </div>
         <p class="cap" id="rentCalc">연 월세 8,400,000원 × 17% · 한도 연 1,400만 원</p>
         <p class="cap" id="rentRule">관리비·공과금은 세액공제 대상에서 자동 제외됩니다.</p>
-        <p class="cap" id="rentTiming">2027년에 낸 월세 → 2028년 초 연말정산 반영 · 올해(2026년) 월세는 기존 기준(한도 연 1,000만 원) 적용</p>
         <div class="rent-flow">
           <div class="rf"><span>총 주거비(월세+관리비)</span><strong id="housingTotal">780,000원</strong></div>
           <div class="rf after"><span>세액공제 반영 후 월 체감 주거비</span><strong id="housingAfter">661,000원</strong></div>
