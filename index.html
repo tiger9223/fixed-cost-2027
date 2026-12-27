@@ -427,7 +427,9 @@
   .money-col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 0; }
   .money-col .field { width: 150px; max-width: none; }
   .etc-top .money-col { flex: 0 0 112px; width: 112px; }
-  .etc-top .money-col .field { width: 112px; }
+  .etc-top .money-col .field { flex: 0 0 auto; width: 112px; }
+  /* 기타 구독은 바로 아래 행(#etcRow)에 금액이 표시되므로 한글 읽기 힌트가 중복되지 않게 숨긴다. */
+  .money-col.is-etc .money-hint { display: none; }
   .money-hint { display: block; min-height: 15px; font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--quiet); text-align: right; white-space: nowrap; }
   .money-hint.is-zero { color: var(--faint); font-weight: 500; }
   .quick-bar {
@@ -782,9 +784,12 @@
   .sub-item:active .cb { transform: scale(.9); }
   .etc-block { display: grid; gap: 4px; margin-top: 6px; }
   .etc-top { display: flex; gap: 8px; align-items: flex-start; }
-  .etc-name-field { flex: 1 1 auto; width: auto; max-width: none; }
-  .etc-name-field input { text-align: left; font-size: 16px; font-weight: 500; min-height: 44px; }
-  .etc-amt-field { flex: 0 0 112px; width: 112px; max-width: none; }
+  .etc-name-field { flex: 1 1 auto; width: auto; max-width: none; min-height: 46px; }
+  .etc-name-field input { text-align: left; font-size: 16px; font-weight: 500; min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .etc-amt-field { flex: 0 0 auto; width: 112px; max-width: none; min-height: 46px; }
+  .etc-amt-field input { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  /* 금액 0원(비활성)일 때는 행 금액을 숨겨 입력칸·안내 문구와의 '0원' 중복을 없앤다. */
+  #etcRow.is-disabled .sub-amt { display: none; }
   .sub-item.is-disabled { cursor: not-allowed; }
   .sub-item.is-disabled .sub-name, .sub-item.is-disabled .sub-amt, .sub-item.is-disabled .sub-label { opacity: .5; }
   .sub-item.is-disabled .cb { opacity: .45; border-style: dashed; }
