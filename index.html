@@ -791,6 +791,18 @@
   .sub-item.is-disabled:active .cb { transform: none; }
   .etc-note { margin: 0 2px; }
 
+  /* OTT·멤버십 자체 제작 아이콘 타일 (한글 이니셜+연상 컬러, 공식 로고 미사용) */
+  .ott-ico { flex: 0 0 auto; width: 34px; height: 34px; display: block; }
+  .ott-ico .tile { stroke: rgb(0 0 0 / .10); stroke-width: 1.5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ott-ico .tile { stroke: rgb(255 255 255 / .22); } }
+  :root[data-theme="dark"] .ott-ico .tile { stroke: rgb(255 255 255 / .22); }
+  .extra-top { align-items: center; }
+  .extra-name { flex: 1 1 auto; min-width: 0; }
+  .sub-item.is-disabled .ott-ico { opacity: .5; }
+  .ott-note { margin: 10px 2px 0; font-size: 11.5px; color: var(--quiet); }
+  /* 320px급 좁은 화면: 아이콘(34px)+간격만큼 줄어든 이름 칸을 줄바꿈으로 보완(잘림·가로 넘침 0) */
+  @media (max-width: 359px) { .sub-name { white-space: normal; line-height: 1.25; overflow: visible; text-overflow: clip; } }
+
   /* guide + FAQ */
   .guide { margin-top: 14px; padding: 20px 18px; border-radius: 20px; background: var(--card); }
   .guide-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
@@ -1233,28 +1245,28 @@
       <div class="sub-list">
         <label class="sub-item" data-cut="0">
           <input class="sr-check" type="checkbox" data-key="fc27.sub.netflix" aria-label="넷플릭스 해지 후보">
-          <span class="sub-name">넷플릭스</span>
+          <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#171717"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FF5A5A">넷</text></svg><span class="sub-name">넷플릭스</span>
           <span class="sub-amt">13,500원</span>
           <span class="sub-label">해지 후보</span>
           <span class="cb" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
         </label>
         <label class="sub-item" data-cut="0">
           <input class="sr-check" type="checkbox" data-key="fc27.sub.youtube" aria-label="유튜브 프리미엄 해지 후보">
-          <span class="sub-name">유튜브 프리미엄</span>
+          <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#C81E1E"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">유</text></svg><span class="sub-name">유튜브 프리미엄</span>
           <span class="sub-amt">14,900원</span>
           <span class="sub-label">해지 후보</span>
           <span class="cb" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
         </label>
         <label class="sub-item" data-cut="1">
           <input class="sr-check" type="checkbox" data-key="fc27.sub.coupang" aria-label="쿠팡와우 해지 후보" checked>
-          <span class="sub-name">쿠팡와우</span>
+          <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#4F46C8"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">쿠</text></svg><span class="sub-name">쿠팡와우</span>
           <span class="sub-amt">7,890원</span>
           <span class="sub-label">해지 후보</span>
           <span class="cb" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
         </label>
         <label class="sub-item" data-cut="1">
           <input class="sr-check" type="checkbox" data-key="fc27.sub.music" aria-label="음악 스트리밍 해지 후보" checked>
-          <span class="sub-name">음악 스트리밍</span>
+          <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#6D5BD0"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">음</text></svg><span class="sub-name">음악 스트리밍</span>
           <span class="sub-amt">10,900원</span>
           <span class="sub-label">해지 후보</span>
           <span class="cb" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
@@ -1272,7 +1284,7 @@
         </div>
         <label class="sub-item" id="etcRow" data-cut="0">
           <input class="sr-check" type="checkbox" data-key="fc27.sub.etc" aria-label="기타 구독 해지 후보" disabled>
-          <span class="sub-name">기타 구독</span>
+          <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#5F6672"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">기</text></svg><span class="sub-name">기타 구독</span>
           <span class="sub-amt" id="etcEcho">0원</span>
           <span class="sub-label">해지 후보</span>
           <span class="cb" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
@@ -1288,7 +1300,7 @@
         <p class="cap" style="margin-top:6px">쓰고 있는 서비스를 <strong>유지</strong>·<strong>해지 후보</strong>로 바꾸면 구독 합계에 들어가요. 요금은 대표 월 요금제(스탠다드·베이직) 기준이에요.</p>
         <div class="extra-item" data-extra="fc27.sub.tving" data-on="0">
           <div class="extra-top">
-            <span class="extra-name">티빙 <span class="extra-plan">스탠다드</span></span>
+            <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#D81B60"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">티</text></svg><span class="extra-name">티빙 <span class="extra-plan">스탠다드</span></span>
             <span class="extra-amt">9,500원</span>
           </div>
           <div class="seg tight" role="radiogroup" aria-label="티빙 사용 여부" data-seg="sub.tving">
@@ -1299,7 +1311,7 @@
         </div>
         <div class="extra-item" data-extra="fc27.sub.disney" data-on="0">
           <div class="extra-top">
-            <span class="extra-name">디즈니+ <span class="extra-plan">스탠다드</span></span>
+            <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#1E2A78"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">디+</text></svg><span class="extra-name">디즈니+ <span class="extra-plan">스탠다드</span></span>
             <span class="extra-amt">9,900원</span>
           </div>
           <div class="seg tight" role="radiogroup" aria-label="디즈니+ 사용 여부" data-seg="sub.disney">
@@ -1310,7 +1322,7 @@
         </div>
         <div class="extra-item" data-extra="fc27.sub.wave" data-on="0">
           <div class="extra-top">
-            <span class="extra-name">웨이브 <span class="extra-plan">베이직</span></span>
+            <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#1D4FB8"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">웨</text><path d="M9 28.5c3-2.4 6-2.4 9 0s6 2.4 9 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/></svg><span class="extra-name">웨이브 <span class="extra-plan">베이직</span></span>
             <span class="extra-amt">7,900원</span>
           </div>
           <div class="seg tight" role="radiogroup" aria-label="웨이브 사용 여부" data-seg="sub.wave">
@@ -1321,7 +1333,7 @@
         </div>
         <div class="extra-item" data-extra="fc27.sub.watcha" data-on="0">
           <div class="extra-top">
-            <span class="extra-name">왓챠 <span class="extra-plan">베이직</span></span>
+            <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#B8124F"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">왓</text></svg><span class="extra-name">왓챠 <span class="extra-plan">베이직</span></span>
             <span class="extra-amt">7,900원</span>
           </div>
           <div class="seg tight" role="radiogroup" aria-label="왓챠 사용 여부" data-seg="sub.watcha">
@@ -1332,7 +1344,7 @@
         </div>
         <div class="extra-item" data-extra="fc27.sub.naverplus" data-on="0">
           <div class="extra-top">
-            <span class="extra-name">네이버플러스 멤버십</span>
+            <svg class="ott-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect class="tile" x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#027A48"/><text x="18" y="18.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">네+</text></svg><span class="extra-name">네이버플러스 멤버십</span>
             <span class="extra-amt">4,900원</span>
           </div>
           <div class="seg tight" role="radiogroup" aria-label="네이버플러스 멤버십 사용 여부" data-seg="sub.naverplus">
@@ -1350,6 +1362,7 @@
         </div>
         <p class="cap" id="subsNote">유지 중인 구독 월 28,400원</p>
       </div>
+      <p class="cap ott-note">서비스명은 각 권리자의 상표이며, 이 계산기는 각 서비스와 제휴·후원 관계가 없습니다.</p>
       </div>
     </section>
 
